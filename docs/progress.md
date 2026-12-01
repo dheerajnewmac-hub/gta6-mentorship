@@ -1,12 +1,15 @@
 # Project Progress
 
-## Status: Milestone 17 Complete — Live on Official Domain `https://rewardhub-pro.vercel.app/` (Project Renamed to `rewardhub-pro`)
+## Status: Milestone 20 Deploying to Production — Reels Headline, Scrolling Reviews & Mobile-First Overhaul (`https://rewardhub-pro.vercel.app`)
 - **Date**: 2026-12-01
-- **Official Live Production URL**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app) *(HTTP 200 · Verified)*
+- **Official Live Production URL**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app)
 - **Vercel Project Name / ID**: `rewardhub-pro` (`prj_gBWQyI9FVqh0uqfnZSpbigFiC5tz`)
 - **Legacy Alias Still Attached**: `gta6-mentorship.vercel.app` *(optional to redirect/remove from Vercel Dashboard → Settings → Domains)*
 - **GitHub Repository**: [https://github.com/dheerajnewmac-hub/gta6-mentorship](https://github.com/dheerajnewmac-hub/gta6-mentorship)
-- **Current Milestone**: Configured official Vercel plugin, added verified `rewardhub-pro.vercel.app` domain, renamed Vercel project from `gta6-mentorship` to `rewardhub-pro`, and verified live production site cleanly.
+- **Current Milestone**: Pushing Milestones 18–20 (**Reels Headline**, **Infinite Scrolling Student Reviews Marquee**, and **Mobile-First Overhaul**) live to `https://rewardhub-pro.vercel.app`:
+  - Top headline updated to **"FB, Instagram & YouTube Par Reels Dalkar Paise Kamao"** + synced `WorkOverviewStrip` Reels workflow.
+  - Infinite horizontal scrolling Student Reviews marquee (`animate-marquee-reviews`) with hover pause & plan filters (`All 12 / Pro ₹499 / Starter ₹99`).
+  - Full mobile-first overhaul (`grid-cols-1 md:grid-cols-2` full-width plan cards, `24×24px` logos, `16px` no-zoom checkout inputs, `160×160px` PhonePe QR, full-width mobile UPI button, dual `Starter ₹99` + `Join Pro ₹499` sticky bar).
 
 ## Completed (Local Working Copy)
 - Created `src/components/WorkOverviewStrip.tsx` (~116 lines) with glowing platform badges (`Instagram`, `Facebook`, `YouTube`), 3-step horizontal work-to-payout explainer, and verified stats bar (`₹42,282+`, `$953.16`, `1.3M+`).

@@ -54,7 +54,7 @@ export function BlueprintSection({
   return (
     <section
       id="blueprint"
-      className="relative scroll-mt-20 overflow-x-clip border-t border-white/[0.06] py-16 sm:py-24"
+      className="relative scroll-mt-20 overflow-x-clip border-t border-white/[0.06] py-12 sm:py-24"
     >
       {/* Subtle violet section ambient glow */}
       <div
@@ -66,17 +66,17 @@ export function BlueprintSection({
         }}
       />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8">
         {/* Eyebrow & Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold tracking-wide text-amber-300">
             02. Ek Teer Se Do Nishana — Method + Monthly Paid Work Group
           </p>
 
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-3 font-display text-[26px] font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
             Method Hum Sikhayenge, Har Mahine Kaam Hum Denge
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 text-[13px] leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
             Account kaise banana hai, Instagram Reel &amp; Shorts kaise viral
             karni hai aur kaise kamana hai — sab hum step-by-step batayenge.
             Saath hi hamare private RewardHub group me har mahine active earning kaam

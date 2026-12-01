@@ -14,25 +14,25 @@ export function FaqSection({ onEnrollClick }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-20 border-t border-white/[0.06] py-16 sm:py-24"
+      className="relative scroll-mt-20 border-t border-white/[0.06] py-12 sm:py-24"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-3.5 sm:px-6 lg:px-8">
         <div className="text-center">
-          <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
-            <span className="h-px w-10 bg-gradient-to-r from-transparent to-violet-500/80" />
+          <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-violet-300 sm:text-xs">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-violet-500/80 sm:w-10" />
             <span>05 · FAQ</span>
-            <span className="h-px w-10 bg-gradient-to-l from-transparent to-violet-500/80" />
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-violet-500/80 sm:w-10" />
           </div>
 
-          <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-3 font-display text-[26px] font-extrabold leading-tight tracking-tight text-white sm:mt-4 sm:text-5xl">
             Aapke Sawal, Seedhe Jawab
           </h2>
-          <p className="mt-3 text-sm text-zinc-400 sm:text-base">
+          <p className="mt-2.5 text-[13px] text-zinc-400 sm:mt-3 sm:text-base">
             Join karne se pehle har zaroori doubt yahan clear kar lo.
           </p>
         </div>
 
-        <div className="mt-10 space-y-3">
+        <div className="mt-8 space-y-3 sm:mt-10">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             return (

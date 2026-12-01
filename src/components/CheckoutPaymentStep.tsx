@@ -140,27 +140,27 @@ export function CheckoutPaymentStep({
       </div>
 
       {values.paymentMethod === 'upi' ? (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-          <div className="flex flex-col items-center gap-5 sm:flex-row">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-5">
             <div className="flex flex-col items-center gap-2">
               <div className="shrink-0 overflow-hidden rounded-2xl border border-white/20 bg-white p-2 shadow-lg">
                 <img
                   src="/assets/payment/phonepe_qr.png"
                   alt={`UPI Payment PhonePe QR Code for ${orderRef}`}
-                  className="h-32 w-32 object-contain"
+                  className="h-40 w-40 object-contain sm:h-32 sm:w-32"
                 />
               </div>
               <a
                 href="/assets/payment/phonepe_qr.png"
                 download="PhonePe_QR_Dheeraj.png"
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-violet-300 hover:text-white"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-violet-400/25 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-200 hover:bg-violet-500/20 hover:text-white"
               >
-                <Download className="h-3 w-3" />
+                <Download className="h-3.5 w-3.5" />
                 Download QR
               </a>
             </div>
 
-            <div className="min-w-0 flex-1 space-y-3 text-center sm:text-left">
+            <div className="w-full min-w-0 flex-1 space-y-3 text-center sm:text-left">
               <p className="flex items-center justify-center gap-2 text-xs font-semibold text-white sm:justify-start">
                 <QrCode
                   className="h-4 w-4 shrink-0 text-emerald-400"
@@ -174,17 +174,17 @@ export function CheckoutPaymentStep({
                 <p className="font-display text-xs font-bold text-white">{payeeName}</p>
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#07050F] px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-[#07050F] px-3.5 py-2.5">
                 <div className="min-w-0 text-left">
                   <p className="text-[10px] uppercase tracking-wider text-zinc-400">UPI ID</p>
-                  <span className="truncate font-mono text-xs font-semibold text-emerald-400">
+                  <span className="block truncate font-mono text-xs font-semibold text-emerald-400">
                     {upiId}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopy(upiId, 'upi')}
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-violet-600/90 px-2.5 py-1 text-xs font-semibold text-white hover:bg-violet-500"
+                  className="inline-flex min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-violet-600/90 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500"
                 >
                   {copiedKey === 'upi' ? (
                     <>
@@ -200,19 +200,19 @@ export function CheckoutPaymentStep({
                 </button>
               </div>
 
-              <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-2.5 text-left text-xs text-emerald-300">
+              <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3 text-left text-xs text-emerald-300">
                 <p className="font-semibold flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                   <span>Important Step:</span>
                 </p>
-                <p className="mt-1 text-[11px] leading-relaxed text-zinc-200">
+                <p className="mt-1 text-xs leading-relaxed text-zinc-200 sm:text-[11px]">
                   Payment hone ke baad <strong className="text-white">Telegram (@{PRIMARY_TELEGRAM_USERNAME})</strong> par payment ka <strong className="text-emerald-300">Screenshot zaroor bhejein</strong> taaki 5 minute me aapka access activate ho sake!
                 </p>
               </div>
 
               <a
                 href={upiUri}
-                className="inline-flex text-xs font-semibold text-violet-300 underline underline-offset-4 hover:text-white"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-violet-400/40 bg-violet-500/15 px-4 py-2.5 text-xs font-bold text-violet-200 transition-colors hover:bg-violet-500/25 hover:text-white sm:inline-flex sm:min-h-0 sm:w-auto sm:border-0 sm:bg-transparent sm:p-0 sm:font-semibold sm:text-violet-300 sm:underline sm:underline-offset-4"
               >
                 Open UPI App Directly on Mobile
               </a>

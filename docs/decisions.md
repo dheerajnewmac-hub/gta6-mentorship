@@ -69,3 +69,17 @@
   - Added and verified **`rewardhub-pro.vercel.app`** on the Vercel project via Vercel MCP (`add_project_domain`).
   - Renamed Vercel project from `gta6-mentorship` to **`rewardhub-pro`** (`update_project`).
 - **Reason**: Matches the `RewardHub Pro` rebrand cleanly across public URLs and project settings.
+
+### 14. Top Headline Update to "FB, Instagram & YouTube Par Reels Dalkar Paise Kamao"
+- **Decision**: Replaced top hero `<h1>` and `WorkOverviewStrip` Step 01/02 wording to explicitly highlight earning via uploading Reels/Shorts on Facebook, Instagram, and YouTube while keeping mentorship plan cards intact.
+- **Reason**: Maximizes first-visit clarity so users instantly understand the core activity (Reels uploads) and payout mechanism.
+
+### 15. Infinite Horizontal Marquee for Student Reviews (`StudentReviewsSection.tsx`)
+- **Decision**: Replaced the vertical 12-card static review grid with a seamless infinite horizontal marquee track (`.animate-marquee-reviews` using GPU `marquee-scroll`) matching the Verified Proof Metrics ticker, featuring edge gradient fade masks, hover/focus pause, `4x` duplication on small filtered subsets (`<= 4` items) to prevent blank gaps on wide screens, and proportional `animationDuration`.
+- **Reason**: Matches the user's preferred horizontal ticker motion consistently while keeping page height compact and reviews readable on hover.
+
+### 16. Mobile-First Responsive Overhaul
+- **Decision**:
+  - Stacked Starter & Pro plan cards full-width below `md` (`grid-cols-1 md:grid-cols-2`) so phone users get comfortable `24×24px` badges and `13px+` typography instead of cramped ~170px columns.
+  - Set `text-base sm:text-sm` (`16px` on mobile) on Checkout inputs/select to eliminate iOS/Android auto-zoom, enlarged mobile QR display (`160×160px`), converted the mobile UPI app trigger into a full-width touch button, and upgraded `MobileStickyBar` to support instant Starter (`₹99`) and Pro (`₹499`) taps with `env(safe-area-inset-bottom)`.
+- **Reason**: Primary traffic visits from mobile devices and needs zero squishing, crisp readability, and effortless 1-thumb checkout.

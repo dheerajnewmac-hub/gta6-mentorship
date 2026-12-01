@@ -54,16 +54,16 @@ const WORK_FLOW_STEPS: readonly WorkStepItem[] = [
     step: 'STEP 01',
     title: 'Kaam Hum Khud Denge',
     description:
-      'Join hote hi Telegram group me IG, FB & YT ka daily kaam + training & Free Software aapko milega.',
+      'Join hote hi Telegram group me FB, Instagram & YouTube Reels campaigns + training & Free Software aapko milega.',
     icon: Briefcase,
     gradient: 'from-emerald-400 to-teal-600',
     glow: 'shadow-[0_0_14px_rgba(16,185,129,0.45)]',
   },
   {
     step: 'STEP 02',
-    title: 'Aap Kaam Complete Karoge',
+    title: 'Reels / Shorts Dalkar Submit Karo',
     description:
-      'Phone ya PC se roz 1–2 ghante bataye tarike se Instagram, Facebook & YouTube par kaam submit karo.',
+      'Phone ya PC se roz 1–2 ghante bataye tarike se FB, Instagram & YouTube par Reels/Shorts daalkar kaam complete karo.',
     icon: Clapperboard,
     gradient: 'from-fuchsia-500 to-indigo-600',
     glow: 'shadow-[0_0_14px_rgba(217,70,239,0.45)]',
@@ -136,7 +136,7 @@ export function WorkOverviewStrip() {
                 <h2 className="mt-0.5 font-display text-sm font-extrabold text-white">
                   {item.title}
                 </h2>
-                <p className="mt-1 text-[11px] leading-relaxed text-zinc-300 sm:text-xs">
+                <p className="mt-1 text-xs leading-relaxed text-zinc-300">
                   {item.description}
                 </p>
               </div>
@@ -148,26 +148,26 @@ export function WorkOverviewStrip() {
       {/* Compact Verified Earnings Proof Strip */}
       <div className="grid grid-cols-3 divide-x divide-white/[0.08] border-t border-white/[0.08] bg-white/[0.025] px-2 py-2.5 sm:px-6">
         <div className="px-1 text-center sm:px-3">
-          <p className="font-mono text-sm font-extrabold tracking-tight text-white tabular-nums sm:text-lg">
+          <p className="font-mono text-[15px] font-extrabold tracking-tight text-white tabular-nums sm:text-lg">
             ₹42,282+
           </p>
-          <p className="text-[10px] font-medium text-zinc-400 sm:text-[11px]">
+          <p className="text-[10.5px] font-medium text-zinc-400 sm:text-[11px]">
             SBI Bank Transfer
           </p>
         </div>
         <div className="px-1 text-center sm:px-3">
-          <p className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-400 bg-clip-text font-mono text-sm font-extrabold tracking-tight text-transparent tabular-nums sm:text-lg">
+          <p className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-400 bg-clip-text font-mono text-[15px] font-extrabold tracking-tight text-transparent tabular-nums sm:text-lg">
             $953.16
           </p>
-          <p className="text-[10px] font-medium text-zinc-400 sm:text-[11px]">
+          <p className="text-[10.5px] font-medium text-zinc-400 sm:text-[11px]">
             USDT Reward Payout
           </p>
         </div>
         <div className="px-1 text-center sm:px-3">
-          <p className="bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text font-mono text-sm font-extrabold tracking-tight text-transparent tabular-nums sm:text-lg">
+          <p className="bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text font-mono text-[15px] font-extrabold tracking-tight text-transparent tabular-nums sm:text-lg">
             1.3M+
           </p>
-          <p className="text-[10px] font-medium text-zinc-400 sm:text-[11px]">
+          <p className="text-[10.5px] font-medium text-zinc-400 sm:text-[11px]">
             Verified Views
           </p>
         </div>

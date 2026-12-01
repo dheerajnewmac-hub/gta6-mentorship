@@ -195,9 +195,28 @@
   animation-play-state: paused;
 }
 
+.animate-marquee-reviews {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 56s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reviews:hover,
+.animate-marquee-reviews:focus-within {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
+  }
+
+  .animate-marquee-reviews {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
   }
 
   *,

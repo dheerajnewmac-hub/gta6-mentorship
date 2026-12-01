@@ -142,7 +142,7 @@ export function PlanFeatureList({
   const badges = PLAN_FEATURE_BADGES[planId];
 
   return (
-    <ul className="mt-3.5 space-y-2.5 sm:mt-5 sm:space-y-3">
+    <ul className="mt-4 space-y-3 sm:mt-5">
       {features.map((feature, index) => {
         const badge = badges[index] ?? DEFAULT_BADGE;
         const Icon = badge.icon;
@@ -150,13 +150,13 @@ export function PlanFeatureList({
         return (
           <li
             key={feature}
-            className={`flex items-start gap-2 text-[11px] leading-[1.4] sm:gap-3 sm:text-sm sm:leading-normal ${textClassName}`}
+            className={`flex items-start gap-3 text-[13px] leading-relaxed sm:text-sm sm:leading-normal ${textClassName}`}
           >
             <span
               aria-hidden="true"
-              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-gradient-to-br text-white ring-1 ring-white/25 sm:h-6 sm:w-6 sm:rounded-lg ${badge.gradient} ${badge.glow}`}
+              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white ring-1 ring-white/25 ${badge.gradient} ${badge.glow}`}
             >
-              <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             <span className="min-w-0 break-words">{feature}</span>
           </li>

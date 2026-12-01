@@ -26,25 +26,31 @@ export function StudentReviewsSection({
 
   const summary = computeRatingSummary(STUDENT_REVIEWS);
   const visibleReviews = filterStudentReviews(STUDENT_REVIEWS, activeFilter);
+  const baseSet =
+    visibleReviews.length <= 4
+      ? [...visibleReviews, ...visibleReviews]
+      : visibleReviews;
+  const marqueeReviews = [...baseSet, ...baseSet];
+  const marqueeDurationSec = Math.max(baseSet.length * 5, 24);
 
   return (
     <section
       id="reviews"
-      className="relative scroll-mt-20 border-t border-white/[0.06] py-16 sm:py-24"
+      className="relative scroll-mt-20 overflow-x-clip border-t border-white/[0.06] py-12 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8">
         {/* Top Rating Summary Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">
-            <span className="h-px w-10 bg-gradient-to-r from-transparent to-amber-400/80" />
+          <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300 sm:text-xs">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-amber-400/80 sm:w-10" />
             <span>Mentorship Rating &amp; Student Reviews</span>
-            <span className="h-px w-10 bg-gradient-to-l from-transparent to-amber-400/80" />
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-amber-400/80 sm:w-10" />
           </div>
 
-          <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-3 font-display text-[26px] font-extrabold leading-tight tracking-tight text-white sm:mt-4 sm:text-5xl">
             Students Kya Bolte Hain Is Mentorship Ke Baare Me
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 text-[13px] leading-relaxed text-zinc-400 sm:text-base">
             India aur Pakistan ke students jo daily phone aur PC se Content
             Rewards campaigns, Free Instagram Automation Software aur hamare
             direct monthly brand tasks se earn kar rahe hain.
@@ -146,7 +152,7 @@ export function StudentReviewsSection({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveFilter(tab.id)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[38px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:rounded-lg sm:px-3 sm:py-1.5 ${
                       active
                         ? 'bg-violet-600 text-white shadow-sm'
                         : 'border border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08] hover:text-white'
@@ -159,86 +165,98 @@ export function StudentReviewsSection({
             </div>
           </div>
         </div>
+      </div>
 
-        {/* 12 Student Review Cards Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {visibleReviews.map((review, idx) => (
-            <motion.article
-              key={review.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.35,
-                delay: Math.min(idx * 0.04, 0.24),
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="glass-card glass-card-hover flex flex-col justify-between rounded-2xl p-5"
-            >
-              <div>
-                {/* Student Avatar + Name + City + Stars */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-violet-400/50 bg-[#120A24]">
-                      <img
-                        src={review.avatar}
-                        alt={`${review.name} — verified student`}
-                        referrerPolicy="no-referrer"
-                        className={`h-full w-full object-cover object-top ${
-                          review.avatarZoom ? 'scale-[1.15]' : ''
-                        }`}
+      {/* Seamless Infinite Horizontal Scrolling Student Reviews Marquee */}
+      <div className="mt-10 border-y border-white/[0.07] bg-white/[0.015] py-6">
+        <div className="relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#07050F] to-transparent sm:w-28" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#07050F] to-transparent sm:w-28" />
+          <div
+            key={activeFilter}
+            data-testid="reviews-marquee-track"
+            style={{ animationDuration: `${marqueeDurationSec}s` }}
+            className="animate-marquee-reviews flex items-stretch gap-4 pr-4"
+          >
+            {marqueeReviews.map((review, idx) => {
+              const isDuplicate = idx >= visibleReviews.length;
+              return (
+                <article
+                  key={`${review.id}-${idx}`}
+                  aria-hidden={isDuplicate ? true : undefined}
+                  className="glass-card glass-card-hover flex w-[285px] shrink-0 flex-col justify-between rounded-2xl p-5 sm:w-[355px]"
+                >
+                  <div>
+                    {/* Student Avatar + Name + City + Stars */}
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-violet-400/50 bg-[#120A24]">
+                          <img
+                            src={review.avatar}
+                            alt={isDuplicate ? '' : `${review.name} — verified student`}
+                            referrerPolicy="no-referrer"
+                            className={`h-full w-full object-cover object-top ${
+                              review.avatarZoom ? 'scale-[1.15]' : ''
+                            }`}
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="truncate font-display text-sm font-bold text-white">
+                            {review.name}
+                          </h3>
+                          <p className="truncate text-[11px] text-zinc-400">
+                            {review.city} · {review.dateLabel}
+                          </p>
+                          <div
+                            className="mt-1 flex items-center gap-0.5"
+                            aria-label={isDuplicate ? undefined : `${review.rating} out of 5 stars`}
+                          >
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <Star
+                                key={star}
+                                className={`h-3.5 w-3.5 ${
+                                  star <= review.rating
+                                    ? 'fill-amber-400 text-amber-400'
+                                    : 'text-zinc-600'
+                                }`}
+                                aria-hidden="true"
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <Quote
+                        className="h-5 w-5 shrink-0 text-violet-400/40"
+                        aria-hidden="true"
                       />
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="truncate font-display text-sm font-bold text-white">
-                        {review.name}
-                      </h3>
-                      <p className="truncate text-[11px] text-zinc-400">
-                        {review.city} · {review.dateLabel}
-                      </p>
-                      <div
-                        className="mt-1 flex items-center gap-0.5"
-                        aria-label={`${review.rating} out of 5 stars`}
-                      >
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <Star
-                            key={star}
-                            className={`h-3.5 w-3.5 ${
-                              star <= review.rating
-                                ? 'fill-amber-400 text-amber-400'
-                                : 'text-zinc-600'
-                            }`}
-                            aria-hidden="true"
-                          />
-                        ))}
-                      </div>
-                    </div>
+
+                    {/* Review Text */}
+                    <p className="mt-3.5 text-xs leading-relaxed text-zinc-200 sm:text-[13px]">
+                      &ldquo;{review.quote}&rdquo;
+                    </p>
                   </div>
-                  <Quote
-                    className="h-5 w-5 shrink-0 text-violet-400/40"
-                    aria-hidden="true"
-                  />
-                </div>
 
-                {/* Review Text */}
-                <p className="mt-3.5 text-xs leading-relaxed text-zinc-200 sm:text-[13px]">
-                  &ldquo;{review.quote}&rdquo;
-                </p>
-              </div>
-
-              {/* Footer: Verified Outcome + Plan */}
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3 text-[11px]">
-                <span className="font-mono font-bold text-emerald-300">
-                  {review.outcome}
-                </span>
-                <span className="font-medium text-violet-300">
-                  {review.planLabel}
-                </span>
-              </div>
-            </motion.article>
-          ))}
+                  {/* Footer: Verified Outcome + Plan */}
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3 text-[11px]">
+                    <span className="font-mono font-bold text-emerald-300">
+                      {review.outcome}
+                    </span>
+                    <span className="font-medium text-violet-300">
+                      {review.planLabel}
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
+        <p className="mt-3 text-center text-[11px] text-zinc-500">
+          Hover ya tap karke kisi bhi student review par pause karein
+        </p>
+      </div>
 
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Bottom Conversion Strip */}
         <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-violet-400/25 bg-violet-500/[0.08] p-5 text-center sm:flex-row sm:text-left">
           <div>

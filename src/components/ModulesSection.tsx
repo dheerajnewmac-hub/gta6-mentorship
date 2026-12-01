@@ -95,20 +95,20 @@ export function ModulesSection({
   return (
     <section
       id="modules"
-      className="relative scroll-mt-20 border-t border-white/[0.06] py-16 sm:py-24"
+      className="relative scroll-mt-20 border-t border-white/[0.06] py-12 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         {/* PART A: 8 POWERFUL MODULES + FREE INSTAGRAM AUTOMATION SOFTWARE */}
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
           <div>
             <p className="text-xs font-semibold tracking-wide text-violet-300">
               Complete Dashboard Curriculum
             </p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-1 font-display text-[25px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
               Course Modules — 8 Powerful Modules
             </h2>
           </div>
-          <p className="text-xs text-zinc-400 sm:text-sm">
+          <p className="text-[13px] text-zinc-400 sm:text-sm">
             Content Rewards · Instagram Viral Reels · Free Automation Software · Monthly Paid Work
           </p>
         </div>
@@ -157,7 +157,7 @@ export function ModulesSection({
                       <h3 className="font-display text-[13px] font-bold leading-snug text-white">
                         {mod.title}
                       </h3>
-                      <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                      <p className="mt-1 text-xs leading-relaxed text-zinc-400 sm:text-[11px]">
                         {mod.subtitle}
                       </p>
                     </div>

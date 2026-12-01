@@ -29,21 +29,21 @@ export function ProofVault({ currency, onSelectProof }: ProofVaultProps) {
   return (
     <section
       id="proof-vault"
-      className="relative scroll-mt-20 py-16 sm:py-24"
+      className="relative scroll-mt-20 py-12 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8">
         {/* Quantix-Style Glowing Hairline Eyebrow */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
-            <span className="h-px w-10 bg-gradient-to-r from-transparent to-violet-500/80" />
+          <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-violet-300 sm:text-xs">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-violet-500/80 sm:w-10" />
             <span>My &amp; My Students&apos; Verified Results</span>
-            <span className="h-px w-10 bg-gradient-to-l from-transparent to-violet-500/80" />
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-violet-500/80 sm:w-10" />
           </div>
 
-          <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-3 font-display text-[26px] font-extrabold leading-tight tracking-tight text-white sm:mt-4 sm:text-5xl">
             8 Real Bank, USDT &amp; Content Rewards Proofs
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 text-[13px] leading-relaxed text-zinc-400 sm:mt-4 sm:text-base">
             Koi fake edited numbers nahi — mera aur mere students ka real SBI
             bank settlement, $953.16 USDT payment, live payout pipelines aur
             1.3M+ views dashboards. Saare private Content Rewards portals
@@ -54,7 +54,7 @@ export function ProofVault({ currency, onSelectProof }: ProofVaultProps) {
           <div
             role="tablist"
             aria-label="Filter verified proofs by category"
-            className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md"
+            className="mt-6 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md sm:mt-8 sm:rounded-full"
           >
             {FILTER_TABS.map((tab) => {
               const active = activeCategory === tab.id;
@@ -65,7 +65,7 @@ export function ProofVault({ currency, onSelectProof }: ProofVaultProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-[13px] ${
+                  className={`relative min-h-[38px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors sm:rounded-full sm:px-4 sm:text-[13px] ${
                     active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >

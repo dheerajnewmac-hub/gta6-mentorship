@@ -97,24 +97,24 @@ export function CheckoutModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="checkout-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#04020A]/85 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#04020A]/85 p-2.5 backdrop-blur-md sm:items-center sm:p-4"
       onClick={onClose}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-violet-400/25 bg-[#0E0A1D] p-5 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] sm:p-7"
+        className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-violet-400/25 bg-[#0E0A1D] p-4 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] sm:rounded-3xl sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-3.5 sm:pb-4">
           <div>
-            <p className="text-xs font-semibold text-amber-300">
+            <p className="text-[11px] font-semibold text-amber-300 sm:text-xs">
               Instant Software + Paid Work Group Onboarding
             </p>
             <h3
               id="checkout-modal-title"
-              className="mt-1 font-display text-2xl font-extrabold text-white"
+              className="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl"
             >
               {validatedData
                 ? 'Complete Your Payment'
@@ -200,7 +200,7 @@ export function CheckoutModal({
                     }
                   }}
                   aria-invalid={Boolean(errors.fullName)}
-                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#07050F] px-3.5 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/25"
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#07050F] px-3.5 py-3 text-base text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/25 sm:text-sm"
                 />
                 {errors.fullName && (
                   <p role="alert" className="mt-1.5 text-xs font-medium text-rose-400">
@@ -223,7 +223,7 @@ export function CheckoutModal({
                     onChange={(e) =>
                       setCountryCode(e.target.value as CountryCode)
                     }
-                    className="rounded-xl border border-white/15 bg-[#07050F] px-3 py-3 font-mono text-sm text-white focus:border-violet-400 focus:outline-none"
+                    className="rounded-xl border border-white/15 bg-[#07050F] px-2.5 py-3 font-mono text-base text-white focus:border-violet-400 focus:outline-none sm:px-3 sm:text-sm"
                   >
                     {COUNTRY_CODES.map((c) => (
                       <option key={c.code} value={c.code} className="bg-[#0E0A1D]">
@@ -247,7 +247,7 @@ export function CheckoutModal({
                       }
                     }}
                     aria-invalid={Boolean(errors.whatsappNumber)}
-                    className="min-w-0 flex-1 rounded-xl border border-white/15 bg-[#07050F] px-3.5 py-3 font-mono text-sm text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/25"
+                    className="min-w-0 flex-1 rounded-xl border border-white/15 bg-[#07050F] px-3.5 py-3 font-mono text-base text-white placeholder:text-zinc-500 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/25 sm:text-sm"
                   />
                 </div>
                 {errors.whatsappNumber && (

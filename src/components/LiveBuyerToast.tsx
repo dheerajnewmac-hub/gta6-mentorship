@@ -66,7 +66,7 @@ export function LiveBuyerToast({
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed bottom-[74px] left-2.5 z-40 flex justify-start sm:bottom-5 sm:left-5"
+      className="pointer-events-none fixed bottom-[76px] left-2.5 z-40 flex justify-start sm:bottom-5 sm:left-5"
     >
       <AnimatePresence mode="wait">
         {shouldRender && (
@@ -84,7 +84,7 @@ export function LiveBuyerToast({
             transition={{ type: 'spring', stiffness: 420, damping: 30 }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="pointer-events-auto relative w-[252px] overflow-hidden rounded-xl border border-violet-400/30 bg-[#120D24]/95 px-2.5 py-2 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:w-[324px] sm:rounded-2xl sm:p-3"
+            className="pointer-events-auto relative w-[240px] overflow-hidden rounded-xl border border-violet-400/30 bg-[#120D24]/95 px-2.5 py-1.5 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:w-[324px] sm:rounded-2xl sm:p-3"
           >
             {/* Subtle top progress bar */}
             <div className="absolute inset-x-0 top-0 h-0.5 bg-white/10">

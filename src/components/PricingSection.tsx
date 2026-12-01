@@ -68,16 +68,16 @@ export function PricingSection({
             <span>RewardHub Pro Mentorship (Phone + PC)</span>
           </div>
 
-          <h1 className="mx-auto mt-2.5 max-w-3xl font-display text-2xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
-            Instagram, Facebook &amp; YouTube Kaam Se{' '}
+          <h1 className="mx-auto mt-2.5 max-w-4xl font-display text-[26px] font-extrabold leading-[1.14] tracking-tight text-white sm:text-5xl sm:leading-[1.1]">
+            FB, Instagram &amp; YouTube Par{' '}
             <span className="bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
-              Daily Paise Kamao
+              Reels Dalkar Paise Kamao
             </span>
           </h1>
 
-          <p className="mx-auto mt-2.5 max-w-2xl text-xs leading-relaxed text-zinc-300 sm:text-sm">
-            Kaam hum denge, karna kaise hai wo bhi hum sikhayenge + Free Insta Software — aap{' '}
-            <strong className="font-semibold text-white">IG, FB &amp; YT</strong> par kaam complete karoge aur seedha{' '}
+          <p className="mx-auto mt-2.5 max-w-2xl text-[13px] leading-relaxed text-zinc-300 sm:text-sm">
+            Kaam hum denge, Reels/Shorts viral kaise karni hai wo bhi hum sikhayenge + Free Insta Software — aap{' '}
+            <strong className="font-semibold text-white">FB, Instagram &amp; YouTube</strong> par Reels daloge aur seedha{' '}
             <strong className="font-semibold text-emerald-300">Bank / UPI / USDT</strong> me paise milenge!
           </p>
 
@@ -88,7 +88,7 @@ export function PricingSection({
             <div
               role="group"
               aria-label="Select pricing currency"
-              className="inline-flex items-center rounded-lg border border-white/10 bg-white/[0.05] p-1 backdrop-blur-md"
+              className="inline-flex items-center rounded-xl border border-white/10 bg-white/[0.05] p-1 backdrop-blur-md"
             >
               {CURRENCIES.map((code) => {
                 const active = currency === code;
@@ -98,7 +98,7 @@ export function PricingSection({
                     type="button"
                     onClick={() => onCurrencyChange(code)}
                     aria-pressed={active}
-                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-all sm:px-3.5 ${
+                    className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                       active
                         ? 'bg-violet-600 text-white shadow-sm'
                         : 'text-zinc-400 hover:text-white'
@@ -112,7 +112,7 @@ export function PricingSection({
 
             <a
               href="#proof-vault"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-violet-400/35 bg-violet-500/15 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:border-violet-300/60 hover:bg-violet-500/25"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-violet-400/35 bg-violet-500/15 px-4 py-2 text-xs font-bold text-white transition-colors hover:border-violet-300/60 hover:bg-violet-500/25"
             >
               <TrendingUp className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
               <span>See My &amp; My Students&apos; Results</span>
@@ -121,47 +121,44 @@ export function PricingSection({
           </div>
         </div>
 
-        {/* DIRECT MENTORSHIP PLANS — Always Side-by-Side (2 Equal Columns) for Instant Comparison */}
+        {/* DIRECT MENTORSHIP PLANS — Stacked Full-Width on Mobile, Side-by-Side on Tablet/Desktop */}
         <div
           data-testid="plans-comparison-grid"
-          className="mx-auto mt-6 grid max-w-5xl grid-cols-2 items-stretch gap-2.5 sm:mt-7 sm:gap-6"
+          className="mx-auto mt-6 grid max-w-5xl grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-6 sm:mt-7"
         >
           {/* PLAN 1: ₹99 Starter Monthly Program (1+1 Month = 2 Months Total) */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="glass-card flex h-full min-w-0 flex-col justify-between rounded-2xl p-3 sm:rounded-3xl sm:p-7"
+            className="glass-card flex h-full min-w-0 flex-col justify-between rounded-2xl p-5 sm:rounded-3xl sm:p-7"
           >
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-1">
-                <span className="text-[10px] font-semibold tracking-wide text-emerald-300 sm:text-xs">
-                  <span className="sm:hidden">1+1 Mo FREE</span>
-                  <span className="hidden sm:inline">
-                    {starterPlan.bonusDurationBadge} · 2 Months Total
-                  </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold tracking-wide text-emerald-300">
+                  {starterPlan.bonusDurationBadge} · 2 Months Total
                 </span>
-                <span className="hidden font-mono text-xs font-semibold text-zinc-400 sm:inline">
+                <span className="font-mono text-xs font-semibold text-zinc-400">
                   Monthly Program
                 </span>
               </div>
 
-              <h2 className="mt-1.5 min-h-[2.6rem] font-display text-[15px] font-extrabold leading-tight text-white sm:mt-2 sm:min-h-0 sm:text-2xl">
+              <h2 className="mt-2 font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">
                 {starterPlan.name}
               </h2>
-              <p className="mt-1 min-h-[2.4rem] text-[11px] leading-snug text-zinc-400 sm:min-h-[2.5rem] sm:text-sm">
+              <p className="mt-1.5 text-[13px] leading-snug text-zinc-400 sm:min-h-[2.5rem] sm:text-sm">
                 {starterPlan.subtitle}
               </p>
 
-              <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-b border-white/[0.08] pb-3.5 sm:mt-5 sm:gap-2.5 sm:pb-5">
-                <span className="font-mono text-2xl font-extrabold text-white tabular-nums sm:text-5xl">
+              <div className="mt-4 flex flex-wrap items-baseline gap-2.5 border-b border-white/[0.08] pb-4 sm:mt-5 sm:pb-5">
+                <span className="font-mono text-4xl font-extrabold text-white tabular-nums sm:text-5xl">
                   {starterPrice.currentFormatted}
                 </span>
-                <span className="text-[10px] font-semibold text-emerald-300 sm:text-xs">
+                <span className="text-xs font-semibold text-emerald-300">
                   {starterPlan.billingCycleLabel}
                 </span>
                 {starterPrice.regularFormatted && (
-                  <span className="font-mono text-xs text-zinc-500 line-through tabular-nums sm:text-sm">
+                  <span className="font-mono text-sm text-zinc-500 line-through tabular-nums">
                     {starterPrice.regularFormatted}
                   </span>
                 )}
@@ -173,9 +170,9 @@ export function PricingSection({
                 textClassName="text-zinc-200"
               />
 
-              <div className="mt-3.5 flex items-start gap-1.5 rounded-xl border border-violet-400/20 bg-violet-500/[0.08] p-2.5 text-[10.5px] leading-relaxed text-violet-100/90 sm:mt-5 sm:gap-2 sm:rounded-2xl sm:p-3.5 sm:text-xs">
+              <div className="mt-4 flex items-start gap-2 rounded-2xl border border-violet-400/20 bg-violet-500/[0.08] p-3.5 text-xs leading-relaxed text-violet-100/90 sm:mt-5">
                 <Sparkles
-                  className="mt-0.5 hidden h-3.5 w-3.5 shrink-0 text-violet-300 sm:block"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-300"
                   aria-hidden="true"
                 />
                 <span>{starterPlan.shortNote}</span>
@@ -188,15 +185,12 @@ export function PricingSection({
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-              className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.07] px-2.5 py-2.5 text-[11px] font-semibold text-white transition-colors hover:border-violet-400/50 hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:mt-6 sm:min-h-[50px] sm:gap-2 sm:px-6 sm:py-3.5 sm:text-sm"
+              className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-violet-400/50 hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 sm:mt-6 sm:min-h-[50px] sm:px-6 sm:py-3.5"
             >
-              <span className="sm:hidden">
-                Join Starter ({starterPrice.currentFormatted})
-              </span>
-              <span className="hidden sm:inline">
+              <span>
                 {starterPlan.ctaLabel} ({starterPrice.currentFormatted})
               </span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </motion.button>
           </motion.div>
 
@@ -205,40 +199,37 @@ export function PricingSection({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.06 }}
-            className="vip-cosmic-card relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-3 sm:rounded-3xl sm:p-7"
+            className="vip-cosmic-card relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 sm:rounded-3xl sm:p-7"
           >
             <div>
-              <div className="flex items-center justify-between gap-1">
-                <span className="text-[10px] font-bold tracking-wide text-amber-300 sm:text-xs">
-                  <span className="sm:hidden">Most Popular · 1+2 Mo</span>
-                  <span className="hidden sm:inline">
-                    Most Popular · {proPlan.bonusDurationBadge} (3 Months Total)
-                  </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold tracking-wide text-amber-300">
+                  Most Popular · {proPlan.bonusDurationBadge} (3 Months Total)
                 </span>
-                <Crown className="h-3.5 w-3.5 shrink-0 text-amber-300 sm:h-5 sm:w-5" aria-hidden="true" />
+                <Crown className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
               </div>
 
-              <h2 className="mt-1.5 min-h-[2.6rem] font-display text-[15px] font-extrabold leading-tight text-white sm:mt-2 sm:min-h-0 sm:text-2xl">
+              <h2 className="mt-2 font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">
                 {proPlan.name}
               </h2>
-              <p className="mt-1 min-h-[2.4rem] text-[11px] leading-snug text-violet-100/85 sm:min-h-[2.5rem] sm:text-sm">
+              <p className="mt-1.5 text-[13px] leading-snug text-violet-100/85 sm:min-h-[2.5rem] sm:text-sm">
                 {proPlan.subtitle}
               </p>
 
-              <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-b border-white/[0.12] pb-3.5 sm:mt-5 sm:gap-2.5 sm:pb-5">
-                <span className="font-mono text-2xl font-extrabold text-amber-400 tabular-nums sm:text-5xl">
+              <div className="mt-4 flex flex-wrap items-baseline gap-2.5 border-b border-white/[0.12] pb-4 sm:mt-5 sm:pb-5">
+                <span className="font-mono text-4xl font-extrabold text-amber-400 tabular-nums sm:text-5xl">
                   {proPrice.currentFormatted}
                 </span>
-                <span className="text-[10px] font-semibold text-emerald-300 sm:text-xs">
+                <span className="text-xs font-semibold text-emerald-300">
                   {proPlan.billingCycleLabel}
                 </span>
                 {proPrice.regularFormatted && (
-                  <span className="font-mono text-xs font-medium text-zinc-400 line-through tabular-nums sm:text-base">
+                  <span className="font-mono text-sm font-medium text-zinc-400 line-through tabular-nums sm:text-base">
                     {proPrice.regularFormatted}
                   </span>
                 )}
                 {proPrice.savingsPercent && (
-                  <span className="font-mono text-[10px] font-bold text-emerald-300 sm:text-xs">
+                  <span className="font-mono text-xs font-bold text-emerald-300">
                     · Save {proPrice.savingsPercent}%
                   </span>
                 )}
@@ -250,7 +241,7 @@ export function PricingSection({
                 textClassName="text-white"
               />
 
-              <div className="mt-3.5 rounded-xl border border-amber-400/35 bg-amber-500/10 p-2.5 text-[10.5px] leading-relaxed text-amber-100 sm:mt-5 sm:rounded-2xl sm:p-3.5 sm:text-xs">
+              <div className="mt-4 rounded-2xl border border-amber-400/35 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-100 sm:mt-5">
                 {proPlan.shortNote}
               </div>
             </div>
@@ -261,15 +252,12 @@ export function PricingSection({
               whileHover={{ y: -2, scale: 1.015 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-              className="btn-sheen gold-cta-glow mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-[11px] font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:mt-6 sm:min-h-[52px] sm:gap-2 sm:px-6 sm:py-3.5 sm:text-[15px]"
+              className="btn-sheen gold-cta-glow mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[14px] font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:mt-6 sm:min-h-[52px] sm:px-6 sm:text-[15px]"
             >
-              <span className="sm:hidden">
-                Join Pro ({proPrice.currentFormatted})
-              </span>
-              <span className="hidden sm:inline">
+              <span>
                 {proPlan.ctaLabel} ({proPrice.currentFormatted})
               </span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </motion.button>
           </motion.div>
         </div>
