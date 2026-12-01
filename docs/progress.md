@@ -1,11 +1,12 @@
 # Project Progress
 
-## Status: Milestone 16 Live & Verified on Vercel (`https://gta6-mentorship.vercel.app`) — Domain Rename Pending User Vercel Auth
+## Status: Milestone 17 Complete — Live on Official Domain `https://rewardhub-pro.vercel.app/` (Project Renamed to `rewardhub-pro`)
 - **Date**: 2026-12-01
-- **Live Production URL**: [https://gta6-mentorship.vercel.app](https://gta6-mentorship.vercel.app) *(Verified HTTP 200 live on commit `6e1c49b`)*
-- **Target Domain Requested**: `rewardhub-pro.vercel.app` *(Verified currently available / HTTP 404; requires user login in Vercel Dashboard or Vercel plugin because no local Vercel auth session exists)*
+- **Official Live Production URL**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app) *(HTTP 200 · Verified)*
+- **Vercel Project Name / ID**: `rewardhub-pro` (`prj_gBWQyI9FVqh0uqfnZSpbigFiC5tz`)
+- **Legacy Alias Still Attached**: `gta6-mentorship.vercel.app` *(optional to redirect/remove from Vercel Dashboard → Settings → Domains)*
 - **GitHub Repository**: [https://github.com/dheerajnewmac-hub/gta6-mentorship](https://github.com/dheerajnewmac-hub/gta6-mentorship)
-- **Current Milestone**: Live deployment of **RewardHub Pro** (`₹99` / `₹499`, glowing gradient plan medallions, first-glance IG/FB/YT work-to-payout explainer, 8 clean Content Rewards proofs, updated UPI `dheerajkiroriwal@axl` + PhonePe QR + USDT TRC-20 `TFH1z3sC2MHPGZpw3KvTt9QegbJJCyD8ii`, Telegram `@Eliteclippers1`) pushed and browser-verified on production with 0 console errors and 0 failed requests.
+- **Current Milestone**: Configured official Vercel plugin, added verified `rewardhub-pro.vercel.app` domain, renamed Vercel project from `gta6-mentorship` to `rewardhub-pro`, and verified live production site cleanly.
 
 ## Completed (Local Working Copy)
 - Created `src/components/WorkOverviewStrip.tsx` (~116 lines) with glowing platform badges (`Instagram`, `Facebook`, `YouTube`), 3-step horizontal work-to-payout explainer, and verified stats bar (`₹42,282+`, `$953.16`, `1.3M+`).

@@ -63,3 +63,9 @@
 ### 12. First-Glance IG / Facebook / YouTube Work-To-Payout Overview (`WorkOverviewStrip.tsx`)
 - **Decision**: Added an instant top-fold workflow explainer (`Instagram`, `Facebook`, `YouTube` platform pills + `01 Kaam Hum Khud Denge → 02 Aap Kaam Complete Karoge → 03 Sidha Aapko Paise Milenge` + compact verified metrics bar) above the pricing cards, leaving mentorship plan card copy 100% untouched per user constraint.
 - **Reason**: Ensures first-time visitors immediately grasp what platforms they will work on, who supplies tasks, and how payouts work within 3 seconds of landing.
+
+### 13. Official Domain & Vercel Project Rename to `rewardhub-pro`
+- **Decision**:
+  - Added and verified **`rewardhub-pro.vercel.app`** on the Vercel project via Vercel MCP (`add_project_domain`).
+  - Renamed Vercel project from `gta6-mentorship` to **`rewardhub-pro`** (`update_project`).
+- **Reason**: Matches the `RewardHub Pro` rebrand cleanly across public URLs and project settings.
