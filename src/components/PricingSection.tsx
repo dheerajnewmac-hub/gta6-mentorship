@@ -2,7 +2,6 @@ import { motion } from 'motion/react';
 import {
   ArrowDown,
   ArrowRight,
-  Check,
   Crown,
   Headphones,
   Sparkles,
@@ -17,6 +16,8 @@ import {
   PlanId,
   getPlanPriceInfo,
 } from '../utils/pricing';
+import { PlanFeatureList } from './PlanFeatureList';
+import { WorkOverviewStrip } from './WorkOverviewStrip';
 
 interface PricingSectionProps {
   currency: CurrencyCode;
@@ -54,8 +55,8 @@ export function PricingSection({
       </div>
 
       <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
-        {/* TOP HEADLINE + PREMIUM HIGHLIGHT BAR — Compact so Both Plans Appear Side-by-Side Immediately Below */}
-        <div className="mx-auto max-w-3xl text-center">
+        {/* TOP HEADLINE + FIRST-GLANCE WORK EXPLAINER — Compact so Both Plans Appear Immediately Below */}
+        <div className="mx-auto max-w-5xl text-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold text-violet-300">
             <span className="inline-flex items-center gap-1 text-amber-300">
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
@@ -64,72 +65,23 @@ export function PricingSection({
             <span aria-hidden="true" className="text-white/25">
               ·
             </span>
-            <span>GTA 6 Clipping Mentorship (Phone + PC)</span>
+            <span>RewardHub Pro Mentorship (Phone + PC)</span>
           </div>
 
-          <h1 className="mt-2.5 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
-            GTA 6 Clipping Se{' '}
+          <h1 className="mx-auto mt-2.5 max-w-3xl font-display text-2xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
+            Instagram, Facebook &amp; YouTube Kaam Se{' '}
             <span className="bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
-              Daily Dollars Kamao
+              Daily Paise Kamao
             </span>
           </h1>
 
-          {/* Premium Verified Earnings & Mentorship Highlight Bar */}
-          <div className="relative mx-auto mt-4 max-w-3xl overflow-hidden rounded-2xl border border-amber-300/25 bg-gradient-to-b from-[#17112c]/95 via-[#100b21]/95 to-[#0a0717]/95 shadow-[0_20px_50px_-22px_rgba(124,58,237,0.48),inset_0_1px_0_rgba(255,255,255,0.1)]">
-            <div
-              aria-hidden="true"
-              className="h-px w-full bg-gradient-to-r from-transparent via-amber-300/80 to-transparent"
-            />
+          <p className="mx-auto mt-2.5 max-w-2xl text-xs leading-relaxed text-zinc-300 sm:text-sm">
+            Kaam hum denge, karna kaise hai wo bhi hum sikhayenge + Free Insta Software — aap{' '}
+            <strong className="font-semibold text-white">IG, FB &amp; YT</strong> par kaam complete karoge aur seedha{' '}
+            <strong className="font-semibold text-emerald-300">Bank / UPI / USDT</strong> me paise milenge!
+          </p>
 
-            <div className="grid grid-cols-3 divide-x divide-white/[0.08] px-2 py-3 sm:px-6 sm:py-3.5">
-              <div className="px-1 text-center sm:px-3">
-                <p className="font-mono text-[15px] font-extrabold tracking-tight text-white tabular-nums sm:text-2xl">
-                  ₹42,282+
-                </p>
-                <p className="mt-0.5 text-[10px] font-medium tracking-wide text-zinc-400 sm:text-xs">
-                  SBI Bank Transfer
-                </p>
-              </div>
-              <div className="px-1 text-center sm:px-3">
-                <p className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-400 bg-clip-text font-mono text-[15px] font-extrabold tracking-tight text-transparent tabular-nums sm:text-2xl">
-                  $953.16
-                </p>
-                <p className="mt-0.5 text-[10px] font-medium tracking-wide text-zinc-400 sm:text-xs">
-                  Kick USDT Payout
-                </p>
-              </div>
-              <div className="px-1 text-center sm:px-3">
-                <p className="bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text font-mono text-[15px] font-extrabold tracking-tight text-transparent tabular-nums sm:text-2xl">
-                  1.3M+
-                </p>
-                <p className="mt-0.5 text-[10px] font-medium tracking-wide text-zinc-400 sm:text-xs">
-                  Verified Views
-                </p>
-              </div>
-            </div>
-
-            <div className="border-t border-white/[0.08] bg-white/[0.025] px-3 py-2.5 sm:px-6">
-              <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium tracking-[0.01em] text-zinc-300 sm:text-[13px]">
-                <span className="font-semibold text-white">Account Setup</span>
-                <span aria-hidden="true" className="text-violet-400/60">
-                  ·
-                </span>
-                <span className="font-semibold text-white">Viral Views Roadmap</span>
-                <span aria-hidden="true" className="text-violet-400/60">
-                  ·
-                </span>
-                <span className="bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text font-extrabold text-transparent">
-                  FREE Insta Software
-                </span>
-                <span aria-hidden="true" className="text-violet-400/60">
-                  ·
-                </span>
-                <span className="font-semibold text-emerald-300">
-                  Direct Monthly Paid Campaigns
-                </span>
-              </p>
-            </div>
-          </div>
+          <WorkOverviewStrip />
 
           {/* Compact Currency Switcher + Jump to Results & Reviews */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -174,7 +126,7 @@ export function PricingSection({
           data-testid="plans-comparison-grid"
           className="mx-auto mt-6 grid max-w-5xl grid-cols-2 items-stretch gap-2.5 sm:mt-7 sm:gap-6"
         >
-          {/* PLAN 1: ₹499 Starter Monthly Program (1+1 Month = 2 Months Total) */}
+          {/* PLAN 1: ₹99 Starter Monthly Program (1+1 Month = 2 Months Total) */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -215,20 +167,11 @@ export function PricingSection({
                 )}
               </div>
 
-              <ul className="mt-3.5 space-y-2 sm:mt-5 sm:space-y-3">
-                {starterPlan.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-1.5 text-[11px] leading-[1.38] text-zinc-200 sm:gap-2.5 sm:text-sm sm:leading-normal"
-                  >
-                    <Check
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400 sm:h-4 sm:w-4"
-                      aria-hidden="true"
-                    />
-                    <span className="min-w-0 break-words">{feature}</span>
-                  </li>
-                ))}
-              </ul>
+              <PlanFeatureList
+                planId="starter"
+                features={starterPlan.features}
+                textClassName="text-zinc-200"
+              />
 
               <div className="mt-3.5 flex items-start gap-1.5 rounded-xl border border-violet-400/20 bg-violet-500/[0.08] p-2.5 text-[10.5px] leading-relaxed text-violet-100/90 sm:mt-5 sm:gap-2 sm:rounded-2xl sm:p-3.5 sm:text-xs">
                 <Sparkles
@@ -257,7 +200,7 @@ export function PricingSection({
             </motion.button>
           </motion.div>
 
-          {/* PLAN 2: ₹999 Pro All-Software Program (1+2 Months = 3 Months Total) */}
+          {/* PLAN 2: ₹499 Pro All-Software Program (1+2 Months = 3 Months Total) */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -301,20 +244,11 @@ export function PricingSection({
                 )}
               </div>
 
-              <ul className="mt-3.5 space-y-2 sm:mt-5 sm:space-y-3">
-                {proPlan.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-1.5 text-[11px] leading-[1.38] text-white sm:gap-2.5 sm:text-sm sm:leading-normal"
-                  >
-                    <Check
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400 sm:h-4 sm:w-4"
-                      aria-hidden="true"
-                    />
-                    <span className="min-w-0 break-words">{feature}</span>
-                  </li>
-                ))}
-              </ul>
+              <PlanFeatureList
+                planId="pro"
+                features={proPlan.features}
+                textClassName="text-white"
+              />
 
               <div className="mt-3.5 rounded-xl border border-amber-400/35 bg-amber-500/10 p-2.5 text-[10.5px] leading-relaxed text-amber-100 sm:mt-5 sm:rounded-2xl sm:p-3.5 sm:text-xs">
                 {proPlan.shortNote}
@@ -353,7 +287,7 @@ export function PricingSection({
               <p className="mt-0.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
                 Payment ke 5 minute ke andar aapko Telegram VIP work group,
                 ready-made Instagram Automation Software, earning roadmap aur
-                live clipping tasks mil jate hain.
+                live brand campaign tasks mil jate hain.
               </p>
             </div>
           </div>

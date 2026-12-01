@@ -8,7 +8,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import { CLIPPING_STEPS, SOLO_VS_MENTORSHIP } from '../data/content';
+import { PROGRAM_STEPS, SOLO_VS_MENTORSHIP } from '../data/content';
 import { CURRENCY_META, CurrencyCode, PlanId } from '../utils/pricing';
 
 interface BlueprintSectionProps {
@@ -27,26 +27,26 @@ export function BlueprintSection({
   const earningTiers = [
     {
       label: 'Level 01 · Beginner',
-      pace: '1–2 GTA 6 Clips / Day',
+      pace: '1–2 Reels / Brand Posts / Day',
       amount: meta.starterMonthly,
       detail:
-        'Phone se shuru karke pehle month me private paid clipping platforms se consistent dollar payouts unlock karna.',
+        'Phone se shuru karke pehle month me private Content Rewards portals se consistent dollar payouts unlock karna.',
       featured: false,
     },
     {
       label: 'Level 02 · Consistent',
-      pace: '2–3 Clips / Day + Viral Hooks',
+      pace: '2–3 Posts / Day + Viral Hooks',
       amount: meta.consistentMonthly,
       detail:
-        'Proven 2-second hook formula aur high-RPM GTA 6 trailer angles se multiple pages par weekly payouts scale karna.',
+        'Proven 2-second hook formula aur high-RPM brand campaign angles se multiple pages par weekly payouts scale karna.',
       featured: true,
     },
     {
-      label: 'Level 03 · Pro Clipper',
-      pace: 'Multi-Page + Paid Campaigns',
+      label: 'Level 03 · Pro Creator',
+      pace: 'Multi-Page + Brand Campaigns',
       amount: meta.proMonthly,
       detail:
-        '1M+ views campaigns ($900/1M pools) aur gaming creator retainers ke sath predictable full-time dollar income.',
+        '1M+ views brand campaigns ($900/1M pools) aur creator retainers ke sath predictable monthly dollar income.',
       featured: false,
     },
   ];
@@ -77,9 +77,9 @@ export function BlueprintSection({
             Method Hum Sikhayenge, Har Mahine Kaam Hum Denge
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Account kaise banana hai, Instagram Reel &amp; GTA 6 clip kaise viral
+            Account kaise banana hai, Instagram Reel &amp; Shorts kaise viral
             karni hai aur kaise kamana hai — sab hum step-by-step batayenge.
-            Saath hi hamare private group me har mahine active earning kaam
+            Saath hi hamare private RewardHub group me har mahine active earning kaam
             direct hum provide karenge taaki ek teer se do nishana lag jaye.
           </p>
         </div>
@@ -163,7 +163,7 @@ export function BlueprintSection({
             </ul>
           </motion.div>
 
-          {/* Right: GTA 6 Mentorship System */}
+          {/* Right: RewardHub Pro Mentorship System */}
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -177,7 +177,7 @@ export function BlueprintSection({
                   Proven Shortcut
                 </p>
                 <h3 className="mt-1 font-display text-xl font-bold text-white">
-                  GTA 6 Clipping Mentorship System
+                  RewardHub Pro Mentorship System
                 </h3>
               </div>
               <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/35 bg-emerald-500/15 text-emerald-400">
@@ -204,7 +204,7 @@ export function BlueprintSection({
         {/* 3-Step Execution Flow */}
         <div className="mt-14">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {CLIPPING_STEPS.map((step, idx) => {
+            {PROGRAM_STEPS.map((step, idx) => {
               const Icon = STEP_ICONS[idx] ?? Flame;
               return (
                 <motion.div

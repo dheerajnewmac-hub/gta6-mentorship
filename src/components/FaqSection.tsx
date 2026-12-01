@@ -96,7 +96,7 @@ export function FaqSection({ onEnrollClick }: FaqSectionProps) {
             Free Insta Software + Monthly Paid Work Group Join Karo
           </h3>
           <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-300 sm:text-base">
-            ₹499 (1+1 Month) ya ₹999 (1+2 Months All Software + Future Software
+            ₹99 (1+1 Month) ya ₹499 (1+2 Months All Software + Future Software
             FREE) choose karo aur 5 minute me Telegram par start karo.
           </p>
 

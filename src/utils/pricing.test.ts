@@ -8,31 +8,31 @@ import {
 import { filterProofItems, countProofByCategory } from './proofFilter';
 import { PROOF_ITEMS } from '../data/content';
 
-test('formats INR, PKR, and USD amounts accurately for ₹499 and ₹999 monthly plans', () => {
+test('formats INR, PKR, and USD amounts accurately for ₹99 and ₹499 monthly plans', () => {
+  assert.equal(formatCurrencyAmount(99, 'INR'), '₹99');
   assert.equal(formatCurrencyAmount(499, 'INR'), '₹499');
-  assert.equal(formatCurrencyAmount(999, 'INR'), '₹999');
+  assert.equal(formatCurrencyAmount(330, 'PKR'), 'Rs. 330');
   assert.equal(formatCurrencyAmount(1650, 'PKR'), 'Rs. 1,650');
-  assert.equal(formatCurrencyAmount(3300, 'PKR'), 'Rs. 3,300');
+  assert.equal(formatCurrencyAmount(2, 'USD'), '$2');
   assert.equal(formatCurrencyAmount(6, 'USD'), '$6');
-  assert.equal(formatCurrencyAmount(12, 'USD'), '$12');
 });
 
 test('computes Starter (1+1 Mo) and Pro All-Software (1+2 Mo) pricing and deliverables accurately', () => {
   const starterInr = getPlanPriceInfo('starter', 'INR');
-  assert.equal(starterInr.currentFormatted, '₹499');
-  assert.equal(starterInr.regularFormatted, '₹998');
-  assert.equal(starterInr.savingsPercent, 50);
+  assert.equal(starterInr.currentFormatted, '₹99');
+  assert.equal(starterInr.regularFormatted, '₹499');
+  assert.equal(starterInr.savingsPercent, 80);
 
   const proInr = getPlanPriceInfo('pro', 'INR');
-  assert.equal(proInr.currentFormatted, '₹999');
-  assert.equal(proInr.regularFormatted, '₹2,997');
+  assert.equal(proInr.currentFormatted, '₹499');
+  assert.equal(proInr.regularFormatted, '₹1,497');
   assert.equal(proInr.savingsPercent, 67);
 
   const proPkr = getPlanPriceInfo('pro', 'PKR');
-  assert.equal(proPkr.currentFormatted, 'Rs. 3,300');
+  assert.equal(proPkr.currentFormatted, 'Rs. 1,650');
 
   const proUsd = getPlanPriceInfo('pro', 'USD');
-  assert.equal(proUsd.currentFormatted, '$12');
+  assert.equal(proUsd.currentFormatted, '$6');
 
   // Verify no Lifetime access plan exists and required features are transferred properly
   assert.equal(Object.keys(PRICING_PLANS).includes('lifetime'), false);
@@ -45,27 +45,27 @@ test('computes Starter (1+1 Mo) and Pro All-Software (1+2 Mo) pricing and delive
   );
   assert.ok(
     PRICING_PLANS.pro.features.some((f) =>
-      f.includes('100% Guaranteed Campaign Approval')
+      f.includes('Priority Brand Campaign Approval')
     )
   );
   assert.ok(
     PRICING_PLANS.starter.features.some((f) =>
-      f.includes('Complete GTA 6 Clipping Video Modules')
+      f.includes('Complete Content Rewards & Viral Reels Modules')
     )
   );
 });
 
-test('filters all 9 real user Proof Vault items and counts categories deterministically', () => {
+test('filters all 8 clean Content Rewards Proof Vault items and counts categories deterministically', () => {
   const counts = countProofByCategory(PROOF_ITEMS);
-  assert.equal(counts.all, 9);
+  assert.equal(counts.all, 8);
   assert.equal(counts.payouts, 6);
-  assert.equal(counts.analytics, 3);
+  assert.equal(counts.analytics, 2);
 
   const payoutsOnly = filterProofItems(PROOF_ITEMS, 'payouts');
   assert.equal(payoutsOnly.length, 6);
   assert.ok(payoutsOnly.every((item) => item.category === 'payouts'));
 
   const analyticsOnly = filterProofItems(PROOF_ITEMS, 'analytics');
-  assert.equal(analyticsOnly.length, 3);
+  assert.equal(analyticsOnly.length, 2);
   assert.ok(analyticsOnly.every((item) => item.category === 'analytics'));
 });

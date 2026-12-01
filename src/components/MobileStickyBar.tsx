@@ -18,7 +18,7 @@ export function MobileStickyBar({
       <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold text-amber-300">
-            Pro All-Software · 1+2 Mo
+            RewardHub Pro · 1+2 Mo
           </p>
           <div className="flex items-baseline gap-1.5">
             <span className="font-mono text-base font-extrabold text-white tabular-nums">

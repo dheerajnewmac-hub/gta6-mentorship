@@ -56,16 +56,16 @@ test('accepts valid Indian, Pakistani, and USDT TRC-20 checkout submissions', ()
 
 test('generates deterministic order references, UPI URIs, WhatsApp, and Telegram links including USDT', () => {
   const ref = generateOrderReference('pro', '9876543210');
-  assert.equal(ref, 'GTA6-PRO-3210');
+  assert.equal(ref, 'RWHB-PRO-3210');
 
   const upi = buildUpiUri({
-    amountInr: 999,
+    amountInr: 499,
     orderRef: ref,
     planName: 'Pro All-Software Program',
   });
   assert.ok(upi.startsWith('upi://pay?'));
-  assert.ok(upi.includes('am=999'));
-  assert.ok(upi.includes('GTA6-PRO-3210'));
+  assert.ok(upi.includes('am=499'));
+  assert.ok(upi.includes('RWHB-PRO-3210'));
 
   const wa = buildWhatsAppUrl({
     fullName: 'Hamza Khan',
@@ -74,10 +74,10 @@ test('generates deterministic order references, UPI URIs, WhatsApp, and Telegram
     planId: 'starter',
     currency: 'PKR',
     paymentMethod: 'whatsapp',
-    orderRef: 'GTA6-STR-4567',
+    orderRef: 'RWHB-STR-4567',
   });
   assert.ok(wa.startsWith('https://wa.me/'));
-  assert.ok(wa.includes(encodeURIComponent('Rs. 1,650')));
+  assert.ok(wa.includes(encodeURIComponent('Rs. 330')));
 
   const tgUsdt = buildTelegramUrl({
     fullName: 'Aarav Sharma',
@@ -89,6 +89,7 @@ test('generates deterministic order references, UPI URIs, WhatsApp, and Telegram
     orderRef: ref,
   });
   assert.ok(tgUsdt.startsWith('https://t.me/'));
-  assert.ok(tgUsdt.includes(encodeURIComponent('GTA6-PRO-3210')));
+  assert.ok(tgUsdt.includes(encodeURIComponent('RWHB-PRO-3210')));
+  assert.ok(tgUsdt.includes(encodeURIComponent('RewardHub Pro Mentorship')));
   assert.ok(tgUsdt.includes(encodeURIComponent('USDT (Tron TRC-20 Crypto)')));
 });

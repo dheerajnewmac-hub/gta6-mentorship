@@ -9,22 +9,22 @@ import {
   getNextPopupDelayMs,
 } from './liveBuyers';
 
-test('first live buyer features Ashok purchasing Pro All-Software (1+2 Mo) at 999 INR', () => {
+test('first live buyer features Ashok purchasing Pro All-Software (1+2 Mo) at 499 INR', () => {
   const first = LIVE_BUYERS[0];
   assert.equal(first.name, 'Ashok');
   assert.equal(first.planId, 'pro');
 
   const inr = formatLiveBuyerNotification(first, 'INR');
   assert.equal(inr.planName, 'Pro All-Software (1+2 Mo)');
-  assert.equal(inr.priceFormatted, '₹999');
+  assert.equal(inr.priceFormatted, '₹499');
   assert.equal(inr.initials, 'AS');
   assert.equal(inr.isPro, true);
 
   const pkr = formatLiveBuyerNotification(first, 'PKR');
-  assert.equal(pkr.priceFormatted, 'Rs. 3,300');
+  assert.equal(pkr.priceFormatted, 'Rs. 1,650');
 
   const usd = formatLiveBuyerNotification(first, 'USD');
-  assert.equal(usd.priceFormatted, '$12');
+  assert.equal(usd.priceFormatted, '$6');
 });
 
 test('all live buyer entries have valid metadata and initials', () => {

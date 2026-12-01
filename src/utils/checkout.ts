@@ -46,7 +46,13 @@ export const checkoutSchema = z
     }
   });
 
-export type CheckoutFormValues = z.infer<typeof checkoutSchema>;
+export interface CheckoutFormValues {
+  fullName: string;
+  countryCode: CountryCode;
+  whatsappNumber: string;
+  planId: PlanId;
+  paymentMethod: PaymentMethod;
+}
 
 export interface CheckoutValidationResult {
   success: boolean;
@@ -63,7 +69,11 @@ export function validateCheckoutForm(input: {
 }): CheckoutValidationResult {
   const parsed = checkoutSchema.safeParse(input);
   if (parsed.success) {
-    return { success: true, data: parsed.data, errors: {} };
+    return {
+      success: true,
+      data: parsed.data as CheckoutFormValues,
+      errors: {},
+    };
   }
 
   const errors: Partial<Record<keyof CheckoutFormValues, string>> = {};
@@ -79,7 +89,7 @@ export function validateCheckoutForm(input: {
 export function generateOrderReference(planId: PlanId, phoneDigits: string): string {
   const prefix = planId === 'pro' ? 'PRO' : 'STR';
   const tail = phoneDigits.slice(-4).padStart(4, '0');
-  return `GTA6-${prefix}-${tail}`;
+  return `RWHB-${prefix}-${tail}`;
 }
 
 export function getPaymentMethodLabel(paymentMethod: PaymentMethod): string {
@@ -125,7 +135,7 @@ export function buildWhatsAppUrl(params: {
   const methodText = getPaymentMethodLabel(params.paymentMethod);
 
   const message = [
-    `Hi Mentor! I want to enroll in GTA 6 Clipping Mentorship.`,
+    `Hi Mentor! I want to enroll in RewardHub Pro Mentorship.`,
     `Order Ref: ${params.orderRef}`,
     `Name: ${params.fullName}`,
     `Phone: ${params.countryCode} ${params.whatsappNumber}`,
@@ -151,7 +161,7 @@ export function buildTelegramUrl(params: {
   const methodText = getPaymentMethodLabel(params.paymentMethod);
 
   const message = [
-    `Hi Mentor! Payment done for GTA 6 Clipping Mentorship.`,
+    `Hi Mentor! Payment done for RewardHub Pro Mentorship.`,
     `Order Ref: ${params.orderRef}`,
     `Name: ${params.fullName}`,
     `Phone: ${params.countryCode} ${params.whatsappNumber}`,

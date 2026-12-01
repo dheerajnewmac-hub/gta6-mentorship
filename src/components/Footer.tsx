@@ -11,7 +11,7 @@ export function Footer() {
             </span>
             <div>
               <p className="font-display text-sm font-bold text-white">
-                GTA 6 Income Pro
+                RewardHub Pro
               </p>
               <p className="text-xs text-zinc-500">
                 India · Pakistan · Global Creators (UPI / USDT TRC-20 / Telegram)
@@ -24,7 +24,7 @@ export function Footer() {
               Plans
             </a>
             <a href="#proof-vault" className="hover:text-white">
-              Results (9)
+              Results (8)
             </a>
             <a href="#reviews" className="hover:text-white">
               Reviews (12)
@@ -40,10 +40,9 @@ export function Footer() {
 
         <p className="mt-8 border-t border-white/[0.06] pt-6 text-[11px] leading-relaxed text-zinc-500">
           Disclaimer: Displayed payout screenshots represent real historical
-          clipping &amp; verified campaign results. Individual results depend on
-          consistent execution, clip quality, and platform guidelines. Independent
-          creator mentorship — not affiliated with Rockstar Games or Take-Two
-          Interactive.
+          Content Rewards &amp; verified brand campaign settlements. Individual
+          earnings depend on consistent execution, content quality, and
+          platform campaign guidelines. Independent creator mentorship platform.
         </p>
       </div>
     </footer>

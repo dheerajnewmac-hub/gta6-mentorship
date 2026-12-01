@@ -9,7 +9,7 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { href: '#pricing', label: 'Plans' },
-  { href: '#proof-vault', label: 'Results (9)' },
+  { href: '#proof-vault', label: 'Results (8)' },
   { href: '#reviews', label: 'Reviews' },
   { href: '#modules', label: 'Modules' },
   { href: '#faq', label: 'FAQ' },
@@ -26,7 +26,7 @@ export function Header({ onEnrollClick }: HeaderProps) {
           href="#"
           className="shrink-0 whitespace-nowrap font-display text-lg font-extrabold tracking-tight text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
         >
-          GTA 6 <span className="text-amber-400">Income Pro</span>
+          RewardHub <span className="text-amber-400">Pro</span>
         </a>
 
         {/* Zone 2: 5 Clean Single-Line Text Navigation Links */}

@@ -20,12 +20,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     avatar: rahulVermaImg,
     avatarZoom: true,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '3 days ago',
     outcome: '₹28,400 in 24 Days',
     quote:
-      'Pehle mujhe lagta tha sirf PC se clipping hoti hai, par sir ke phone CapCut workflow aur direct paid campaigns se mere pehle hi mahine me ₹28,400 direct bank me aaye. ₹999 me 3 mahine + FREE Insta software totally worth it hai!',
+      'Pehle mujhe lagta tha sirf mehnge PC se hi digital work hota hai, par sir ke phone CapCut workflow aur direct paid brand campaigns se mere pehle hi mahine me ₹28,400 direct bank me aaye. ₹499 me 3 mahine + FREE Insta software totally worth it hai!',
   },
   {
     id: 'rev-priya',
@@ -33,12 +33,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     city: 'Lucknow, India',
     avatar: priyaSinghImg,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '5 days ago',
     outcome: '410K+ Reel Views · $185',
     quote:
-      'Account kaise banana hai aur pehle 2 seconds me hook kaise lagana hai wo roadmap game-changer tha. Meri 4th GTA 6 clip hi 180K views par gayi aur private group ke campaign se $185 payout approve ho gaya.',
+      'Account kaise banana hai aur pehle 2 seconds me hook kaise lagana hai wo roadmap game-changer tha. Meri 4th short video hi 180K views par gayi aur RewardHub private group ke campaign se $185 payout approve ho gaya.',
   },
   {
     id: 'rev-aman',
@@ -47,12 +47,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     avatar: amanSharmaImg,
     avatarZoom: true,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '1 week ago',
-    outcome: '$340 USDT Kick Payout',
+    outcome: '$340 USDT Reward Payout',
     quote:
-      'Sabse best baat yeh hai ki yahan sirf gyaan nahi milta — private group me har mahine active paid campaigns direct milte hain. Kick clipping aur GTA 6 dono se mera $340 USDT aa chuka hai aur free automation software ne kaam half kar diya.',
+      'Sabse best baat yeh hai ki yahan sirf gyaan nahi milta — private group me har mahine active paid campaigns direct milte hain. Content Rewards pools aur brand campaigns dono se mera $340 USDT aa chuka hai aur free automation software ne kaam half kar diya.',
   },
   {
     id: 'rev-danish',
@@ -61,12 +61,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     avatar: danishKhanImg,
     avatarZoom: true,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '1 week ago',
     outcome: 'Rs. 64,000+ via USDT',
     quote:
-      'Pakistan se USDT TRC-20 ke zariye join kiya tha aur 5 minute me Telegram VIP group aur software mil gaya. Done-for-you account setup ke baad meri pehli 12 clips me se 11 approve hui aur Trust Wallet me direct payout mila.',
+      'Pakistan se USDT TRC-20 ke zariye join kiya tha aur 5 minute me Telegram VIP group aur software mil gaya. Guided account setup ke baad meri pehli 12 campaign submissions me se 11 approve hui aur Trust Wallet me direct payout mila.',
   },
   {
     id: 'rev-sneha',
@@ -75,12 +75,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     avatar: snehaPatelImg,
     avatarZoom: true,
     planId: 'starter',
-    planLabel: 'Starter Plan (₹499 · 1+1 Mo)',
+    planLabel: 'Starter Plan (₹99 · 1+1 Mo)',
     rating: 5,
     dateLabel: '9 days ago',
     outcome: '₹14,200 First Month',
     quote:
-      'College ke sath daily sirf 1 ghanta dekar shuru kiya tha ₹499 wale 1+1 month plan se. Free Instagram Automation Software aur viral hook presets se mera naya page 2 week me grow ho gaya aur pehla ₹14,200 payout mil gaya.',
+      'College ke sath daily sirf 1 ghanta dekar shuru kiya tha ₹99 wale 1+1 month plan se. Free Instagram Automation Software aur viral hook presets se mera naya page 2 week me grow ho gaya aur pehla ₹14,200 payout mil gaya.',
   },
   {
     id: 'rev-vikram',
@@ -88,12 +88,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     city: 'Pune, India',
     avatar: vikramYadavImg,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '12 days ago',
     outcome: '₹52,900 Across 2 Pages',
     quote:
-      'Maine pehle YouTube tutorials dekh kar 3 mahine waste kiye the jahan 200 views aate the. Is mentorship me 1-on-1 clip audit ne meri exact galti pakad li. Ab 2 GTA 6 pages chal rahe hain aur ₹52K+ cross ho chuka hai.',
+      'Maine pehle YouTube tutorials dekh kar 3 mahine waste kiye the jahan 200 views aate the. Is mentorship me 1-on-1 Reel audit ne meri exact galti pakad li. Ab 2 creator reward pages chal rahe hain aur ₹52K+ cross ho chuka hai.',
   },
   {
     id: 'rev-rohit',
@@ -101,12 +101,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     city: 'Kota, India',
     avatar: rohitMeenaImg,
     planId: 'starter',
-    planLabel: 'Starter Plan (₹499 · 1+1 Mo)',
+    planLabel: 'Starter Plan (₹99 · 1+1 Mo)',
     rating: 5,
     dateLabel: '2 weeks ago',
     outcome: '₹11,600 in 18 Days',
     quote:
-      'Ek teer se do nishana bilkul sach hai bhai! Account setup + reel viral method bhi seekh liya aur private group me paid kaam bhi direct mil gaya. ₹499 me 2 months access aur free software milna unbelievable hai.',
+      'Ek teer se do nishana bilkul sach hai bhai! Account setup + Reel viral method bhi seekh liya aur private group me paid brand kaam bhi direct mil gaya. ₹99 me 2 months access aur free software milna unbelievable hai.',
   },
   {
     id: 'rev-hamza',
@@ -114,7 +114,7 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     city: 'Karachi, Pakistan',
     avatar: hamzaAliImg,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '2 weeks ago',
     outcome: '$275 USDT Credited',
@@ -127,12 +127,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     city: 'Indore, India',
     avatar: arjunRajputImg,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '3 weeks ago',
     outcome: '890K Views · ₹39,500',
     quote:
-      'Direct campaign approval aur 0-strike copyright shield ki wajah se ek bhi clip reject nahi hui. Pichle 3 weeks me 890K total views aaye aur bank me ₹39,500 settle ho gaye. Mentor Telegram par roz reply dete hain.',
+      'Direct campaign priority aur 0-strike copyright shield ki wajah se ek bhi post reject nahi hui. Pichle 3 weeks me 890K total views aaye aur bank me ₹39,500 settle ho gaye. Mentor Telegram par roz reply dete hain.',
   },
   {
     id: 'rev-kavita',
@@ -145,7 +145,7 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     dateLabel: '3 weeks ago',
     outcome: '₹9,800 Starter Payout',
     quote:
-      'Shuru me mujhe editing bilkul nahi aati thi toh 4-5 din seekhne me lage, par step-by-step Hindi videos aur CapCut presets bahut easy the. Ab roz 2 clips daalti hoon aur pehla ₹9,800 payout receive ho gaya!',
+      'Shuru me mujhe editing bilkul nahi aati thi toh 4-5 din seekhne me lage, par step-by-step Hindi videos aur CapCut presets bahut easy the. Ab roz 2 Reels daalti hoon aur pehla ₹9,800 payout receive ho gaya!',
   },
   {
     id: 'rev-saurabh',
@@ -153,12 +153,12 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     city: 'Varanasi, India',
     avatar: saurabhTiwariImg,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '1 month ago',
     outcome: '₹46,200 + 38K Followers',
     quote:
-      'Ready-made Instagram Automation Software aur GTA 6 hype clips ka combo crazy kaam karta hai. 1 month me mere page par 38K organic followers aa gaye aur direct clipping campaigns se ₹46,200 earn kar chuka hoon.',
+      'Ready-made Instagram Automation Software aur viral brand Reels ka combo crazy kaam karta hai. 1 month me mere page par 38K organic followers aa gaye aur Content Rewards campaigns se ₹46,200 earn kar chuka hoon.',
   },
   {
     id: 'rev-bilal',
@@ -166,11 +166,11 @@ export const STUDENT_REVIEWS: StudentReview[] = [
     city: 'Islamabad, Pakistan',
     avatar: bilalAhmedImg,
     planId: 'pro',
-    planLabel: 'Pro Plan (₹999 · 1+2 Mo)',
+    planLabel: 'Pro Plan (₹499 · 1+2 Mo)',
     rating: 5,
     dateLabel: '1 month ago',
     outcome: '$420 USDT Total Earned',
     quote:
-      'Complete A-to-Z roadmap diya gaya hai — account warm-up, niche selection, daily clip review aur high-RPM pools. Koi hidden platform fee nahi, seedha kaam aur payout. 100% recommend ₹999 Pro Plan!',
+      'Complete A-to-Z roadmap diya gaya hai — account warm-up, niche selection, daily submission review aur high-RPM reward pools. Koi hidden platform fee nahi, seedha kaam aur payout. 100% recommend ₹499 Pro Plan!',
   },
 ];

@@ -41,3 +41,25 @@
   - Removed outdated placeholder USDT QR image (`photo_2026-10-26_18-09-56_aa206d06.jpg` from the legacy downloaded template) to prevent any wrong scanning; display only the verified text address with clean "Copy Address" button.
   - Added mandatory payment verification requirement: user must send payment screenshot to mentor Telegram `@Eliteclippers1` (`https://t.me/Eliteclippers1`) to complete verification and receive course access.
 - **Reason**: Eliminates risk of sending crypto to unintended template addresses and streamlines instant verification via direct 1-on-1 mentor onboarding upon transfer confirmation.
+
+### 9. Brand Repositioning from GTA 6 Clipping to RewardHub Pro
+- **Decision**:
+  - Rebranded site-wide from "GTA 6 Clipping Mentorship" to **RewardHub Pro** (`Content Rewards, Viral Reels & Instagram Automation Mentorship`), replacing `GTA6-` order references with `RWHB-`.
+  - Removed the `Grand Theft Auto VI` module graphic and the `Duel.com [CLIPPING]` proof image (#5), leaving **8 clean verified payout/analytics proofs** (including official Content Rewards dashboards & receipts).
+  - Replaced misleading `"100% Guaranteed Campaign Approval — Start Earning From Day 1"` bullet with honest `"Priority Brand Campaign Approval & Fast-Track Onboarding"`.
+  - Retained `@Eliteclippers1` as the working Telegram destination pending user confirmation during localhost review.
+- **Reason**: Broadens user acquisition beyond GTA 6/clipping searches while honestly communicating short-form Content Rewards, brand campaigns, and social automation workflows without deceptive bait-and-switch.
+
+### 10. Plan Pricing Revision (₹99 Starter / ₹499 Pro)
+- **Decision**:
+  - Reduced Starter Monthly (`1+1 Months`) from ₹499 to **₹99** (`~~₹499~~` Save 80%; PKR `Rs. 330`; USD `$2` to cover TRC-20 network fees cleanly).
+  - Reduced Pro All-Software (`1+2 Months`) from ₹999 to **₹499** (`~~₹1,497~~` Save 67%; PKR `Rs. 1,650`; USD `$6`).
+- **Reason**: Lowers initial student entry barrier on localhost for conversion testing prior to final live deployment.
+
+### 11. Matched Gradient Medallion Icons on Plan Feature Lists (`PlanFeatureList.tsx`)
+- **Decision**: Replaced plain green checkmarks inside Starter & Pro plan cards with topic-matched glowing gradient square icon medallions matching `ModulesSection.tsx`.
+- **Reason**: Improves visual hierarchy, visual continuity with the 8-module dashboard section, and fast scannability on both desktop and mobile cards.
+
+### 12. First-Glance IG / Facebook / YouTube Work-To-Payout Overview (`WorkOverviewStrip.tsx`)
+- **Decision**: Added an instant top-fold workflow explainer (`Instagram`, `Facebook`, `YouTube` platform pills + `01 Kaam Hum Khud Denge → 02 Aap Kaam Complete Karoge → 03 Sidha Aapko Paise Milenge` + compact verified metrics bar) above the pricing cards, leaving mentorship plan card copy 100% untouched per user constraint.
+- **Reason**: Ensures first-time visitors immediately grasp what platforms they will work on, who supplies tasks, and how payouts work within 3 seconds of landing.

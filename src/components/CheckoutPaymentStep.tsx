@@ -87,7 +87,7 @@ export function CheckoutPaymentStep({
             <span className="font-semibold text-white">{plan.name}</span> have
             been logged. Send your payment screenshot on{' '}
             <strong className="font-semibold text-emerald-400">Telegram (@{PRIMARY_TELEGRAM_USERNAME})</strong> to
-            unlock your GTA 6 mentorship access & VIP group within 5 minutes.
+            unlock your RewardHub Pro mentorship access &amp; VIP group within 5 minutes.
           </p>
         </div>
 

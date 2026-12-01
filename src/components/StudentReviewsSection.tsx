@@ -15,8 +15,8 @@ interface StudentReviewsSectionProps {
 
 const REVIEW_FILTERS: { id: ReviewFilter; label: string }[] = [
   { id: 'all', label: 'All Reviews (12)' },
-  { id: 'pro', label: 'Pro Plan · ₹999' },
-  { id: 'starter', label: 'Starter Plan · ₹499' },
+  { id: 'pro', label: 'Pro Plan · ₹499' },
+  { id: 'starter', label: 'Starter Plan · ₹99' },
 ];
 
 export function StudentReviewsSection({
@@ -45,9 +45,9 @@ export function StudentReviewsSection({
             Students Kya Bolte Hain Is Mentorship Ke Baare Me
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            India aur Pakistan ke students jo daily phone aur PC se GTA 6
-            clipping, Free Instagram Automation Software aur hamare direct
-            monthly campaigns se earn kar rahe hain.
+            India aur Pakistan ke students jo daily phone aur PC se Content
+            Rewards campaigns, Free Instagram Automation Software aur hamare
+            direct monthly brand tasks se earn kar rahe hain.
           </p>
         </div>
 
@@ -118,7 +118,7 @@ export function StudentReviewsSection({
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-xs text-zinc-300">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                <span>95%+ Clip Approval</span>
+                <span>95%+ Campaign Approval</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
@@ -246,7 +246,7 @@ export function StudentReviewsSection({
               Ready to Be the Next Verified Student Success Story?
             </p>
             <p className="mt-0.5 text-xs text-zinc-300 sm:text-sm">
-              ₹499 (1+1 Month) ya ₹999 (1+2 Months All Software + Direct Campaigns) se aaj hi shuru karo.
+              ₹99 (1+1 Month) ya ₹499 (1+2 Months All Software + Direct Campaigns) se aaj hi shuru karo.
             </p>
           </div>
           <motion.button

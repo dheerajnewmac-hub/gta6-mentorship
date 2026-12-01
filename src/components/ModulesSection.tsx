@@ -2,24 +2,23 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
+  Award,
   Bot,
   Briefcase,
   CheckCircle2,
   Clapperboard,
   Coins,
-  Gamepad2,
   Gift,
   Instagram,
   Layers,
   Sparkles,
   TrendingUp,
 } from 'lucide-react';
-import moduleGta6PhotoImg from '../assets/images/module_gta6_photo_1795364505822.jpg';
+import rewardsHeroVisualImg from '../assets/images/proof_viral_analytics_1795252062591.jpg';
 import instaSoftwareImg from '../assets/images/software_insta_automation_1795356250038.jpg';
-import gtaModuleImg from '../assets/images/module_gta6_earning_1795356249480.jpg';
+import analyticsBannerImg from '../assets/images/proof_adsense_payout_1795252063809.jpg';
 import { COURSE_MODULES, MENTORSHIP_PILLARS } from '../data/content';
 import {
-  CURRENCY_META,
   CurrencyCode,
   PlanId,
   getPlanPriceInfo,
@@ -32,7 +31,7 @@ interface ModulesSectionProps {
 
 const MODULE_VISUALS = [
   {
-    icon: Gamepad2,
+    icon: Award,
     stageBg: 'from-violet-600/35 via-fuchsia-600/20 to-[#0B0719]',
     medallionBg: 'from-violet-500 to-fuchsia-600',
     glow: 'shadow-[0_0_24px_rgba(168,85,247,0.45)]',
@@ -110,7 +109,7 @@ export function ModulesSection({
             </h2>
           </div>
           <p className="text-xs text-zinc-400 sm:text-sm">
-            GTA 6 Clipping · Instagram Viral Reels · Free Automation Software · Monthly Paid Work
+            Content Rewards · Instagram Viral Reels · Free Automation Software · Monthly Paid Work
           </p>
         </div>
 
@@ -121,19 +120,19 @@ export function ModulesSection({
               {COURSE_MODULES.map((mod, idx) => {
                 const visual = MODULE_VISUALS[idx] ?? MODULE_VISUALS[0];
                 const Icon = visual.icon ?? Sparkles;
-                const isGtaModule = idx === 0;
+                const isHeroVisualModule = idx === 0;
                 return (
                   <div
                     key={mod.id}
                     className="glass-card glass-card-hover relative flex flex-col overflow-hidden rounded-xl p-3"
                   >
-                    {isGtaModule ? (
+                    {isHeroVisualModule ? (
                       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-violet-400/35 bg-[#120826]">
                         <img
-                          src={moduleGta6PhotoImg}
-                          alt="Grand Theft Auto VI character and GTA VI logo artwork"
+                          src={rewardsHeroVisualImg}
+                          alt="RewardHub Pro analytics and exponential creator revenue growth monitor"
                           referrerPolicy="no-referrer"
-                          className="h-full w-full object-contain object-center"
+                          className="h-full w-full object-cover object-center"
                         />
                         <span className="absolute top-1.5 right-1.5 rounded bg-[#07050F]/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-300 backdrop-blur-sm">
                           {mod.number}
@@ -172,8 +171,8 @@ export function ModulesSection({
               <div className="flex items-center gap-3.5">
                 <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-white/10">
                   <img
-                    src={gtaModuleImg}
-                    alt="GTA 6 Sunset Vice Boulevard"
+                    src={analyticsBannerImg}
+                    alt="RewardHub Pro rising campaign payout analytics dashboard"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"
                   />
@@ -233,9 +232,7 @@ export function ModulesSection({
                 </strong>{' '}
                 dono plans ke saath FREE milta hai. Aur{' '}
                 <strong className="font-semibold text-amber-300">
-                  {CURRENCY_META[currency].code === 'INR'
-                    ? '₹999 Pro Plan'
-                    : `${getPlanPriceInfo('pro', currency).currentFormatted} Pro Plan`}
+                  {getPlanPriceInfo('pro', currency).currentFormatted} Pro Plan
                 </strong>{' '}
                 me aapko{' '}
                 <strong className="font-semibold text-white">

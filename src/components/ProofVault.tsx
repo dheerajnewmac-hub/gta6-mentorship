@@ -41,13 +41,13 @@ export function ProofVault({ currency, onSelectProof }: ProofVaultProps) {
           </div>
 
           <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            9 Real Bank, Kick Clipping &amp; Analytics Proofs
+            8 Real Bank, USDT &amp; Content Rewards Proofs
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
             Koi fake edited numbers nahi — mera aur mere students ka real SBI
-            bank settlement, $953.16 Kick clipping USDT payment, live payout
-            pipelines aur 1.3M+ views dashboards. Saare private clipping
-            platforms mentorship ke andar reveal kiye jate hain.
+            bank settlement, $953.16 USDT payment, live payout pipelines aur
+            1.3M+ views dashboards. Saare private Content Rewards portals
+            mentorship ke andar reveal kiye jate hain.
           </p>
 
           {/* Animated Glass Filter Pills */}
@@ -93,15 +93,16 @@ export function ProofVault({ currency, onSelectProof }: ProofVaultProps) {
           {filteredItems.map((item, idx) => {
             const isTwoColSpan =
               activeCategory === 'all' && item.id === 'sbi-bank-transfer';
+            const isAnalyticsDesktopTwoCol =
+              activeCategory === 'all' && item.id === 'analytics-1-3m-views';
             const isFullWidthSpan =
               activeCategory === 'all' && item.id === 'analytics-304k-views';
 
             const isWideBank = item.id === 'sbi-bank-transfer';
             const isAnalyticsWideStrip = item.id === 'analytics-304k-views';
             const isAnalyticsCard = item.id === 'analytics-1-3m-views';
-            const isKickWallet = item.id === 'kick-clipping-953-usdt';
+            const isUsdtWallet = item.id === 'usdt-reward-953';
             const isEmailReceipt = item.id === 'payout-email-receipt-76';
-            const isCampaignMobile = item.id === 'clipping-campaign-256';
 
             return (
               <motion.article
@@ -120,6 +121,8 @@ export function ProofVault({ currency, onSelectProof }: ProofVaultProps) {
                     ? 'md:col-span-2 lg:col-span-3'
                     : isTwoColSpan
                     ? 'md:col-span-2 lg:col-span-2'
+                    : isAnalyticsDesktopTwoCol
+                    ? 'lg:col-span-2'
                     : ''
                 }`}
               >
@@ -138,7 +141,7 @@ export function ProofVault({ currency, onSelectProof }: ProofVaultProps) {
                           : isAnalyticsWideStrip
                           ? 'flex min-h-[140px] items-center justify-center bg-[#0C0B0E] p-3 sm:p-5'
                           : isAnalyticsCard
-                          ? 'flex aspect-[4/3] items-center justify-center bg-[#0E0D0F] p-2'
+                          ? 'flex aspect-[4/3] items-center justify-center bg-[#0E0D0F] p-2 lg:aspect-[16/7]'
                           : isEmailReceipt
                           ? 'aspect-[4/3] bg-white'
                           : 'aspect-[4/3] bg-[#0D0A1A]'
@@ -151,12 +154,10 @@ export function ProofVault({ currency, onSelectProof }: ProofVaultProps) {
                         className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
                           isWideBank || isAnalyticsWideStrip || isAnalyticsCard
                             ? 'object-contain'
-                            : isKickWallet
+                            : isUsdtWallet
                             ? 'object-cover object-[50%_22%]'
                             : isEmailReceipt
                             ? 'object-cover object-[50%_72%]'
-                            : isCampaignMobile
-                            ? 'object-cover object-[50%_54%]'
                             : 'object-cover object-top'
                         }`}
                       />

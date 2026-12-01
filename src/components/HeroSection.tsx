@@ -2,14 +2,14 @@ import { motion } from 'motion/react';
 import {
   ArrowDown,
   ArrowUpRight,
+  Award,
   Bot,
   Briefcase,
   CheckCircle2,
-  Gamepad2,
   Star,
   TrendingUp,
 } from 'lucide-react';
-import moduleGta6PhotoImg from '../assets/images/module_gta6_photo_1795364505822.jpg';
+import rewardsAnalyticsVisualImg from '../assets/images/proof_viral_analytics_1795252062591.jpg';
 import { MARQUEE_METRICS, PROOF_ITEMS } from '../data/content';
 import { CurrencyCode, PlanId, getPlanPriceInfo } from '../utils/pricing';
 import { ProofItem } from '../utils/proofFilter';
@@ -25,19 +25,19 @@ const HOW_YOU_EARN_STEPS = [
     step: '01',
     icon: Bot,
     title: 'Account Setup + FREE Insta Software',
-    desc: 'Zero se Instagram & GTA 6 clip page setup + hamara ready-made Instagram Automation Software bilkul FREE.',
+    desc: 'Zero se Instagram & Content Rewards page setup + hamara ready-made Instagram Automation Software bilkul FREE.',
   },
   {
     step: '02',
-    icon: Gamepad2,
-    title: 'Phone / PC Se Viral Clips Banao',
-    desc: 'Daily 1–2 ghante me hamare 2-second hook formula aur 500+ presets se high-views GTA 6 & Reels clips upload karo.',
+    icon: Award,
+    title: 'Phone / PC Se Viral Content Banao',
+    desc: 'Daily 1–2 ghante me hamare 2-second hook formula aur 500+ presets se high-views Reels & Shorts upload karo.',
   },
   {
     step: '03',
     icon: Briefcase,
     title: 'Direct Paid Campaigns Hum Khud Denge',
-    desc: 'Ek Teer Se Do Nishana: Views + viral method hum sikhayenge aur har mahine active paid clipping kaam private group me hum denge.',
+    desc: 'Ek Teer Se Do Nishana: Views + viral method hum sikhayenge aur har mahine active paid brand kaam private group me hum denge.',
   },
 ];
 
@@ -49,29 +49,29 @@ export function HeroSection({
   const proPrice = getPlanPriceInfo('pro', currency);
 
   const sbiProof = PROOF_ITEMS[0];
-  const kickProof = PROOF_ITEMS[1];
-  const viewsProof = PROOF_ITEMS[2];
-  const highRpmProof = PROOF_ITEMS[5];
+  const usdtProof = PROOF_ITEMS[1];
+  const viewsProof = PROOF_ITEMS[5];
+  const highRpmProof = PROOF_ITEMS[7];
 
   const myEarningsHighlights = [
     {
       amount: currency === 'INR' ? '₹42,282.27' : currency === 'PKR' ? 'Rs. 1,41,500' : '$467.21',
       label: 'Direct SBI Bank Transfer',
-      sub: '20–21 Nov · GTA 6 Clipping Invoice',
+      sub: '20–21 Nov · Brand Content Rewards',
       proof: sbiProof,
       accent: 'text-emerald-400',
     },
     {
       amount: '$953.16 USDT',
-      label: 'Kick Clipping Payout',
+      label: 'USDT Creator Payout',
       sub: '953.34 USDT Received in Trust Wallet',
-      proof: kickProof,
+      proof: usdtProof,
       accent: 'text-amber-300',
     },
     {
       amount: '$658.30 Paid',
       label: '1,302,905 Views (30 Days)',
-      sub: '85/90 Clips Approved · 2 Campaigns',
+      sub: '85/90 Approved · 2 Campaigns',
       proof: viewsProof,
       accent: 'text-violet-300',
     },
@@ -100,7 +100,7 @@ export function HeroSection({
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-8">
-          {/* LEFT COLUMN (7 cols): GTA 6 Clipping Headline + Aap Kaise Earn Kar Sakte Ho + CTAs */}
+          {/* LEFT COLUMN (7 cols): RewardHub Pro Headline + Aap Kaise Earn Kar Sakte Ho + CTAs */}
           <div className="lg:col-span-7">
             {/* Rating & Trust Line */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-semibold text-violet-300 sm:text-sm">
@@ -111,11 +111,11 @@ export function HeroSection({
               <span aria-hidden="true" className="text-white/25">
                 ·
               </span>
-              <span>GTA 6 Clipping Mentorship (Phone + PC)</span>
+              <span>RewardHub Pro Mentorship (Phone + PC)</span>
             </div>
 
             <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
-              GTA 6 Clipping Se{' '}
+              Content Rewards Se{' '}
               <span className="bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
                 Daily Dollars Kamao
               </span>{' '}
@@ -123,7 +123,7 @@ export function HeroSection({
             </h1>
 
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Maine khud GTA 6 aur Kick clipping se{' '}
+              Maine khud brand Content Rewards aur short-form campaigns se{' '}
               <strong className="font-semibold text-white">
                 ₹42,282+ direct SBI bank payout, $953.16 USDT aur 1.3M+ views
               </strong>{' '}
@@ -202,7 +202,7 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* RIGHT COLUMN (5 cols): GTA 6 Visual + MAINE KITNA EARN KIYA Real Proof Card */}
+          {/* RIGHT COLUMN (5 cols): Analytics Visual + MAINE KITNA EARN KIYA Real Proof Card */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -215,17 +215,17 @@ export function HeroSection({
                 Maine Kitna Earn Kiya (Verified Proofs)
               </span>
               <span className="rounded-md border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
-                9 Real Proofs
+                8 Real Proofs
               </span>
             </div>
 
-            {/* Clean Full Uncropped GTA 6 Artwork Banner (No Girl) */}
+            {/* Clean Growth & Revenue Analytics Visual Banner */}
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-violet-400/30 bg-[#120826]">
               <img
-                src={moduleGta6PhotoImg}
-                alt="Grand Theft Auto VI key artwork"
+                src={rewardsAnalyticsVisualImg}
+                alt="RewardHub Pro analytics and growth dashboard monitor"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-contain object-center"
+                className="h-full w-full object-cover object-center"
               />
             </div>
 
@@ -267,7 +267,7 @@ export function HeroSection({
                 href="#proof-vault"
                 className="inline-flex items-center gap-1 font-bold text-amber-300 transition-colors hover:text-white"
               >
-                <span>See All 9 Proofs + Student Reviews</span>
+                <span>See All 8 Proofs + Student Reviews</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
