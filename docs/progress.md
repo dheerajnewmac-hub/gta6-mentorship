@@ -1,14 +1,11 @@
 # Project Progress
 
-## Status: Milestone 16 Production Deploy — RewardHub Pro (`₹99 / ₹499`, Gradient Plan Badges, & IG/FB/YT Work Overview)
+## Status: Milestone 16 Live & Verified on Vercel (`https://gta6-mentorship.vercel.app`) — Domain Rename Pending User Vercel Auth
 - **Date**: 2026-12-01
-- **Live Production URL**: [https://gta6-mentorship.vercel.app](https://gta6-mentorship.vercel.app) *(Recommended domain alias: `rewardhub-pro.vercel.app`)*
+- **Live Production URL**: [https://gta6-mentorship.vercel.app](https://gta6-mentorship.vercel.app) *(Verified HTTP 200 live on commit `6e1c49b`)*
+- **Target Domain Requested**: `rewardhub-pro.vercel.app` *(Verified currently available / HTTP 404; requires user login in Vercel Dashboard or Vercel plugin because no local Vercel auth session exists)*
 - **GitHub Repository**: [https://github.com/dheerajnewmac-hub/gta6-mentorship](https://github.com/dheerajnewmac-hub/gta6-mentorship)
-- **Current Milestone**: Deployed final user-approved **RewardHub Pro** release to GitHub `main` (auto-deploying to Vercel production):
-  - Complete rebrand to **RewardHub Pro** (0% GTA 6 / clipping references across copy, modules, 12 reviews, 8 clean proofs, and `RWHB-` order IDs).
-  - Revised entry pricing: **Starter Monthly (`₹99` · 1+1 Mo)** & **Pro All-Software (`₹499` · 1+2 Mo)**.
-  - Matched glowing gradient medallion icons on all Starter (`8`) & Pro (`10`) plan features (`PlanFeatureList.tsx`).
-  - First-glance IG, Facebook & YouTube work-to-payout explainer (`WorkOverviewStrip.tsx`) above plans.
+- **Current Milestone**: Live deployment of **RewardHub Pro** (`₹99` / `₹499`, glowing gradient plan medallions, first-glance IG/FB/YT work-to-payout explainer, 8 clean Content Rewards proofs, updated UPI `dheerajkiroriwal@axl` + PhonePe QR + USDT TRC-20 `TFH1z3sC2MHPGZpw3KvTt9QegbJJCyD8ii`, Telegram `@Eliteclippers1`) pushed and browser-verified on production with 0 console errors and 0 failed requests.
 
 ## Completed (Local Working Copy)
 - Created `src/components/WorkOverviewStrip.tsx` (~116 lines) with glowing platform badges (`Instagram`, `Facebook`, `YouTube`), 3-step horizontal work-to-payout explainer, and verified stats bar (`₹42,282+`, `$953.16`, `1.3M+`).
