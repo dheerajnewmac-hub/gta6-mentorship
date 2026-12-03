@@ -1,29 +1,54 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
+import { AppPage, HOME_ROUTE, RESULTS_ROUTE } from '../utils/navigation';
 import { PlanId } from '../utils/pricing';
 
 interface HeaderProps {
+  currentPage: AppPage;
+  onNavigate: (page: AppPage, sectionHash?: string) => void;
   onEnrollClick: (plan?: PlanId) => void;
 }
 
-const NAV_LINKS = [
-  { href: '#pricing', label: 'Plans' },
-  { href: '#proof-vault', label: 'Results (8)' },
-  { href: '#reviews', label: 'Reviews' },
-  { href: '#modules', label: 'Modules' },
-  { href: '#faq', label: 'FAQ' },
+interface NavLinkItem {
+  id: string;
+  href: string;
+  label: string;
+  page: AppPage;
+  hash?: string;
+}
+
+const NAV_LINKS: NavLinkItem[] = [
+  { id: 'pricing', href: '/#pricing', label: 'Plans', page: 'home', hash: '#pricing' },
+  { id: 'proof-vault', href: RESULTS_ROUTE, label: 'Results (8)', page: 'results' },
+  { id: 'reviews', href: '/#reviews', label: 'Reviews', page: 'home', hash: '#reviews' },
+  { id: 'modules', href: '/#modules', label: 'Modules', page: 'home', hash: '#modules' },
+  { id: 'faq', href: '/#faq', label: 'FAQ', page: 'home', hash: '#faq' },
 ];
 
-export function Header({ onEnrollClick }: HeaderProps) {
+export function Header({ currentPage, onNavigate, onEnrollClick }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    link: NavLinkItem,
+  ) => {
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigate(link.page, link.hash);
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#07050F]/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
-          href="#"
+          href={HOME_ROUTE}
+          onClick={(event) => {
+            event.preventDefault();
+            setMobileMenuOpen(false);
+            onNavigate('home');
+          }}
           className="shrink-0 whitespace-nowrap font-display text-lg font-extrabold tracking-tight text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
         >
           RewardHub <span className="text-amber-400">Pro</span>
@@ -34,15 +59,24 @@ export function Header({ onEnrollClick }: HeaderProps) {
           aria-label="Primary navigation"
           className="hidden items-center gap-7 md:flex"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="shrink-0 whitespace-nowrap text-sm font-medium text-zinc-300 transition-colors hover:text-white hover:underline hover:decoration-amber-400/70 hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isResultsActive = currentPage === 'results' && link.page === 'results';
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                aria-current={isResultsActive ? 'page' : undefined}
+                onClick={(event) => handleLinkClick(event, link)}
+                className={`shrink-0 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 ${
+                  isResultsActive
+                    ? 'text-amber-300 underline decoration-amber-400 underline-offset-8'
+                    : 'text-zinc-300 hover:text-white hover:underline hover:decoration-amber-400/70 hover:underline-offset-8'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: 1 Primary Action */}
@@ -90,16 +124,24 @@ export function Header({ onEnrollClick }: HeaderProps) {
               aria-label="Mobile navigation"
               className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4"
             >
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.07] hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isResultsActive = currentPage === 'results' && link.page === 'results';
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    aria-current={isResultsActive ? 'page' : undefined}
+                    onClick={(event) => handleLinkClick(event, link)}
+                    className={`rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                      isResultsActive
+                        ? 'bg-amber-400/10 text-amber-300'
+                        : 'text-zinc-200 hover:bg-white/[0.07] hover:text-white'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
               <button
                 type="button"
                 onClick={() => {

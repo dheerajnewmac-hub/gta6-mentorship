@@ -174,6 +174,55 @@
   transform: translateX(330%) skewX(-18deg);
 }
 
+/* Eye-catching shimmer + glow pulse for secondary hero proof CTA */
+@keyframes results-sheen-loop {
+  0%,
+  55% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  85%,
+  100% {
+    transform: translateX(340%) skewX(-18deg);
+  }
+}
+
+@keyframes results-glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(16, 185, 129, 0.35),
+      0 6px 22px -6px rgba(124, 58, 237, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(52, 211, 153, 0.7),
+      0 10px 30px -4px rgba(16, 185, 129, 0.42),
+      0 8px 28px -6px rgba(139, 92, 246, 0.72);
+  }
+}
+
+.results-cta-animated {
+  position: relative;
+  overflow: hidden;
+  animation: results-glow-pulse 2.8s ease-in-out infinite;
+}
+
+.results-cta-animated::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  animation: results-sheen-loop 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
 /* Smooth GPU-composited infinite marquee (inspired by Quantix + Web Angles) */
 @keyframes marquee-scroll {
   0% {
@@ -208,7 +257,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .results-cta-animated,
+  .results-cta-animated::after {
     animation: none;
   }
 

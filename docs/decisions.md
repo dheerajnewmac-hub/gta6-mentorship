@@ -83,3 +83,11 @@
   - Stacked Starter & Pro plan cards full-width below `md` (`grid-cols-1 md:grid-cols-2`) so phone users get comfortable `24×24px` badges and `13px+` typography instead of cramped ~170px columns.
   - Set `text-base sm:text-sm` (`16px` on mobile) on Checkout inputs/select to eliminate iOS/Android auto-zoom, enlarged mobile QR display (`160×160px`), converted the mobile UPI app trigger into a full-width touch button, and upgraded `MobileStickyBar` to support instant Starter (`₹99`) and Pro (`₹499`) taps with `env(safe-area-inset-bottom)`.
 - **Reason**: Primary traffic visits from mobile devices and needs zero squishing, crisp readability, and effortless 1-thumb checkout.
+
+### 17. Dedicated `/reviews` 2nd Page Replaced by `/results` Payment Proofs 2nd Page (`src/utils/navigation.ts`)
+- **Decision**:
+  - Restored `StudentReviewsSection` (12 reviews marquee) back onto the main landing page (`/`) immediately after `PricingSection`.
+  - Moved `ProofVault` (8 verified bank, USDT & Content Rewards student payment proofs) onto a dedicated **2nd page (`/results`, with `/proofs` & `/payment-proofs` aliases)** wired to the hero `"See My & My Students' Results"` CTA, Header `"Results (8)"` link, and Footer `"Results (8)"` link, while Header `"Reviews"` and Footer `"Reviews (12)"` point to `/#reviews`.
+  - Added a top `"Back to Main Page & Plans"` navigation link and bottom `"Join Mentorship Now"` Checkout strip inside `ProofVault.tsx`, plus a legacy `/reviews` -> `/#reviews` scroll helper (`resolveInitialSectionHash`) so old `/reviews` URLs resolve smoothly to the reviews section on `/`.
+  - Verified [vercel.json](file:///c:/Users/User/Videos/gta%20cource/vercel.json) already provides `"source": "/(.*)" -> "destination": "/index.html"` SPA rewrites so direct `/results` refreshes work in production without 404.
+- **Reason**: Matches user preference: keep social proof reviews visible inline on the main page while isolating detailed payment proof screenshots into their own focused 2nd page triggered by `"See My & My Students' Results"`.

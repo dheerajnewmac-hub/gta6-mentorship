@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import {
-  ArrowDown,
   ArrowRight,
   Crown,
   Headphones,
@@ -9,6 +8,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { MARQUEE_METRICS } from '../data/content';
+import { RESULTS_ROUTE } from '../utils/navigation';
 import {
   CURRENCY_META,
   CurrencyCode,
@@ -23,6 +23,7 @@ interface PricingSectionProps {
   currency: CurrencyCode;
   onCurrencyChange: (currency: CurrencyCode) => void;
   onSelectPlan: (planId: PlanId) => void;
+  onOpenResultsPage: () => void;
 }
 
 const CURRENCIES: CurrencyCode[] = ['INR', 'PKR', 'USD'];
@@ -31,6 +32,7 @@ export function PricingSection({
   currency,
   onCurrencyChange,
   onSelectPlan,
+  onOpenResultsPage,
 }: PricingSectionProps) {
   const starterPlan = PRICING_PLANS.starter;
   const proPlan = PRICING_PLANS.pro;
@@ -110,14 +112,32 @@ export function PricingSection({
               })}
             </div>
 
-            <a
-              href="#proof-vault"
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-violet-400/35 bg-violet-500/15 px-4 py-2 text-xs font-bold text-white transition-colors hover:border-violet-300/60 hover:bg-violet-500/25"
+            <motion.a
+              href={RESULTS_ROUTE}
+              onClick={(event) => {
+                event.preventDefault();
+                onOpenResultsPage();
+              }}
+              whileHover={{ y: -2, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+              className="results-cta-animated group inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-emerald-400/45 bg-gradient-to-r from-violet-600/35 via-purple-600/25 to-emerald-500/20 px-4.5 py-2.5 text-xs font-bold text-white transition-colors hover:border-emerald-300/75 hover:from-violet-600/45 hover:to-emerald-500/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
             >
-              <TrendingUp className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              <span>See My &amp; My Students&apos; Results</span>
-              <ArrowDown className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
-            </a>
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              <TrendingUp className="h-3.5 w-3.5 shrink-0 text-emerald-300 transition-transform group-hover:scale-110" aria-hidden="true" />
+              <span className="relative z-10">See My &amp; My Students&apos; Results</span>
+              <motion.span
+                aria-hidden="true"
+                animate={{ x: [0, 3, 0] }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative z-10 inline-flex items-center"
+              >
+                <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
+              </motion.span>
+            </motion.a>
           </div>
         </div>
 
