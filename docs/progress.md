@@ -1,8 +1,8 @@
 # Project Progress
 
-## Status: Milestone 22 Complete Locally — Dedicated `/results` Student Payment Proofs Page + Reviews Restored on `/` (`http://localhost:3001/`)
+## Status: Milestone 22 Live & Verified on `https://rewardhub-pro.vercel.app/` — `/results` Payment Proofs 2nd Page + Animated CTA
 - **Date**: 2026-12-03
-- **Official Live Production URL (Unchanged Pending Commit/Deploy)**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app)
+- **Official Live Production URL**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app) (`&` [https://rewardhub-pro.vercel.app/results](https://rewardhub-pro.vercel.app/results))
 - **Vercel Project Name / ID**: `rewardhub-pro` (`prj_gBWQyI9FVqh0uqfnZSpbigFiC5tz`)
 - **Legacy Alias Still Attached**: `gta6-mentorship.vercel.app` *(optional to redirect/remove from Vercel Dashboard → Settings → Domains)*
 - **GitHub Repository**: [https://github.com/dheerajnewmac-hub/gta6-mentorship](https://github.com/dheerajnewmac-hub/gta6-mentorship)
@@ -34,9 +34,10 @@
     - Hero `"See My & My Students' Results"` CTA renders at `44px` height (`results-glow-pulse` + `results-sheen-loop` animations active), `0` console errors, `0` horizontal overflow (`scrollWidth === 390`), and navigates directly to `/results`.
     - Main page (`/`) renders `["pricing","reviews","modules","blueprint","faq"]` (`#proof-vault` absent, `77/77` requests OK, `0` console errors, `0` broken images).
     - `/results` displays all 8 payment/analytics proofs, working `"Viral Analytics (2)"` / `"All Proofs (8)"` tabs, `ProofLightbox` -> `CheckoutModal` handoff, direct `/results` reload, Header `"Reviews"` back to `/#reviews`, legacy `/reviews` fallback onto `/`, and Mobile `390x844` layout (`scrollWidth === 390`, `Back` height `44px`, `Join Mentorship Now` height `46px`, `0` horizontal overflow, `0` console errors).
+  - Live Production (`https://rewardhub-pro.vercel.app/` & `/results`, commit `52e017f`) verified on Desktop (`1440x900`) and Mobile (`390x844`): HTTP `200` on both `/` and direct `/results` load, `0` console errors, `0` failed network requests, animated CTA active (`results-glow-pulse`), `["pricing","reviews","modules","blueprint","faq"]` on `/`, all 8 proofs on `/results`, zero horizontal overflow.
 
 ## Pending
-- User review of localhost multi-page Student Payment Proofs flow (`http://localhost:3001/`) and approval to `git commit` + deploy to `https://rewardhub-pro.vercel.app/`.
+- Optional: remove or redirect legacy `gta6-mentorship.vercel.app` alias inside Vercel Dashboard → Settings → Domains.
 
 ## Known Bugs
 - None in the multi-page `/results` implementation. *(Pre-existing data copy note: in `src/data/reviews.ts`, Kavita Joshi's badge label reads `Starter Plan (₹499 · 1+1 Mo)` instead of `₹99`; left untouched outside scope.)*
