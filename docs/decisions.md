@@ -91,3 +91,14 @@
   - Added a top `"Back to Main Page & Plans"` navigation link and bottom `"Join Mentorship Now"` Checkout strip inside `ProofVault.tsx`, plus a legacy `/reviews` -> `/#reviews` scroll helper (`resolveInitialSectionHash`) so old `/reviews` URLs resolve smoothly to the reviews section on `/`.
   - Verified [vercel.json](file:///c:/Users/User/Videos/gta%20cource/vercel.json) already provides `"source": "/(.*)" -> "destination": "/index.html"` SPA rewrites so direct `/results` refreshes work in production without 404.
 - **Reason**: Matches user preference: keep social proof reviews visible inline on the main page while isolating detailed payment proof screenshots into their own focused 2nd page triggered by `"See My & My Students' Results"`.
+
+### 18. Studio-Grade Opening Hero Animation (`HeroWordmarkStage.tsx`, `FluidHeroBackdrop.tsx`)
+- **Decision**:
+  - Modeled the top hero opening sequence after `fbkartstudio.com`'s architectural motion while tailoring 100% of copy, gradient palette, and features to **RewardHub Pro** (`#07050F` canvas, violet-to-gold wordmark gradient, emerald/amber/rose feature orbs: `Direct Brand Work`, `Free Insta Software`, `FB · IG · YT Reels`, `UPI & USDT Payouts`, plus `Phone + PC Workflow` and `Instant VIP Access` icon orbs).
+  - Used a local `HeroWordmarkStage` + hero-scoped `FluidHeroBackdrop` `<canvas>` (24 animated lines capped at 30fps on desktop; 16 lightweight static lines on mobile `<=767px`; `prefers-reduced-motion: reduce` fallback) instead of heavyweight video backgrounds or full-page 60fps loops.
+  - Kept the hero `<h1>` headline static as **"FB, Instagram & YouTube Par Reels Dalkar Paise Kamao"** per user preference (no rotating keyword swapper), keeping starter (`₹99`) and Pro (`₹499`) mentorship cards completely untouched below.
+- **Reason**: Delivers high-impact first-impression motion on `localhost` first while keeping the headline message direct and uncluttered on both desktop and mobile screens.
+
+### 19. 12-Second Initial Entry Delay on Live Buyer Popup (`src/utils/liveBuyers.ts`)
+- **Decision**: Increased `LIVE_BUYER_TIMING.initialDelayMs` from `2000ms` to `12000ms` (within the 10–15 second window requested) while retaining the existing 11–14 second return cadence once active.
+- **Reason**: Prevents the floating social-proof toast from cluttering the user's first view of the new hero opening animation and mobile screen upon page load.

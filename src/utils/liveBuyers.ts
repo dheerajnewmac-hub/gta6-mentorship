@@ -111,7 +111,8 @@ export const LIVE_BUYERS: LiveBuyerEntry[] = [
 ];
 
 export const LIVE_BUYER_TIMING = {
-  initialDelayMs: 2000,
+  // Wait 12s after entry (within user's 10-15s window) so hero entrance stays unobstructed
+  initialDelayMs: 12000,
   visibleDurationMs: 4500,
   // Varied gaps averaging 7.75s so each popup returns every 11s–14s (within 10–15s)
   gapScheduleMs: [7000, 8500, 6500, 9000, 7500, 8000] as readonly number[],

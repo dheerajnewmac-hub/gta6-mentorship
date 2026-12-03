@@ -17,6 +17,8 @@ import {
   getPlanPriceInfo,
 } from '../utils/pricing';
 import { PlanFeatureList } from './PlanFeatureList';
+import { FluidHeroBackdrop } from './FluidHeroBackdrop';
+import { HeroWordmarkStage } from './HeroWordmarkStage';
 import { WorkOverviewStrip } from './WorkOverviewStrip';
 
 interface PricingSectionProps {
@@ -44,20 +46,11 @@ export function PricingSection({
       id="pricing"
       className="relative overflow-hidden scroll-mt-20 pt-6 pb-12 sm:pt-9 sm:pb-16"
     >
-      {/* Subtle Cosmic Indigo Backdrop */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="cosmic-grid-bg absolute inset-0 opacity-75" />
-        <div
-          className="absolute left-1/2 top-[-160px] h-[520px] w-[1080px] -translate-x-1/2 rounded-full opacity-80 blur-[120px]"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(124, 58, 237, 0.48) 0%, rgba(76, 29, 149, 0.22) 48%, rgba(7, 5, 15, 0) 76%)',
-          }}
-        />
-      </div>
+      {/* Flowing Contour Waves & Cosmic Indigo Backdrop */}
+      <FluidHeroBackdrop />
 
       <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
-        {/* TOP HEADLINE + FIRST-GLANCE WORK EXPLAINER — Compact so Both Plans Appear Immediately Below */}
+        {/* TOP ANIMATED WORDMARK STAGE + NICHE HEADLINE */}
         <div className="mx-auto max-w-5xl text-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold text-violet-300">
             <span className="inline-flex items-center gap-1 text-amber-300">
@@ -70,7 +63,9 @@ export function PricingSection({
             <span>RewardHub Pro Mentorship (Phone + PC)</span>
           </div>
 
-          <h1 className="mx-auto mt-2.5 max-w-4xl font-display text-[26px] font-extrabold leading-[1.14] tracking-tight text-white sm:text-5xl sm:leading-[1.1]">
+          <HeroWordmarkStage />
+
+          <h1 className="mx-auto mt-1 max-w-4xl font-display text-[25px] font-extrabold leading-[1.18] tracking-tight text-white sm:mt-2 sm:text-5xl sm:leading-[1.12]">
             FB, Instagram &amp; YouTube Par{' '}
             <span className="bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
               Reels Dalkar Paise Kamao

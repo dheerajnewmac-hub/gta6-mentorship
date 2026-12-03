@@ -1,16 +1,18 @@
 # Project Progress
 
-## Status: Milestone 22 Live & Verified on `https://rewardhub-pro.vercel.app/` — `/results` Payment Proofs 2nd Page + Animated CTA
+## Status: Milestone 23 Verified Locally on `http://localhost:3001/` — Studio Hero Opening Animation Added (Awaiting User Preview Before Deploy)
 - **Date**: 2026-12-03
-- **Official Live Production URL**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app) (`&` [https://rewardhub-pro.vercel.app/results](https://rewardhub-pro.vercel.app/results))
+- **Local Preview URL**: [http://localhost:3001](http://localhost:3001)
+- **Live Production URL (Prior Milestone 22 Still Live)**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app) (`&` [https://rewardhub-pro.vercel.app/results](https://rewardhub-pro.vercel.app/results))
 - **Vercel Project Name / ID**: `rewardhub-pro` (`prj_gBWQyI9FVqh0uqfnZSpbigFiC5tz`)
 - **Legacy Alias Still Attached**: `gta6-mentorship.vercel.app` *(optional to redirect/remove from Vercel Dashboard → Settings → Domains)*
 - **GitHub Repository**: [https://github.com/dheerajnewmac-hub/gta6-mentorship](https://github.com/dheerajnewmac-hub/gta6-mentorship)
-- **Current Milestone**: Restored `StudentReviewsSection` back onto the main landing page (`/`) and moved `ProofVault` (8 real bank, USDT & Content Rewards student payment proofs) onto a dedicated **2nd page (`/results`)**:
-  - Updated `src/utils/navigation.ts` + `src/utils/navigation.test.ts` (4 tests) for `/results` (`/proofs` / `/payment-proofs` aliases), legacy `/reviews` -> `/#reviews` fallback scroll, and page titles.
-  - Restored `src/components/StudentReviewsSection.tsx` back to main-page section formatting (`<h2>`, original divider/padding, inline below Plans).
-  - Upgraded `src/components/ProofVault.tsx` for standalone `/results` rendering with `"Back to Main Page & Plans"` top navigation (`44px`), `"Verified Student Payment Proofs"` pill, `<h1>`, all 8 proofs + filter tabs, Lightbox inspection, and bottom `"Join Mentorship Now"` Checkout CTA.
-  - Updated `src/App.tsx`, `src/components/PricingSection.tsx`, `src/components/Header.tsx`, and `src/components/Footer.tsx` (`"See My & My Students' Results"` + `Results (8)` -> `/results`, and `Reviews` / `Reviews (12)` -> `/#reviews`).
+- **Current Milestone**: Added starting hero opening animation inspired by `fbkartstudio.com`, tailored to RewardHub Pro's violet/amber/emerald dark palette & Reels/Automation niche:
+  - Added `src/utils/heroMotion.ts` & `src/utils/heroMotion.test.ts` (2 tests for wordmark glyph indices and 6 orbiting niche feature orbs).
+  - Created `src/components/FluidHeroBackdrop.tsx` (`<canvas>` with 24 animated concentric violet/amber contour lines capped at 30fps + pointer wave & click ripple on desktop, 16 static contour lines on mobile `<=767px` for battery/CPU safety).
+  - Created `src/components/HeroWordmarkStage.tsx` (per-letter staggered drop-in for `"RewardHub Pro"` with click-to-replay, 4 opposing outlined marquee echo rows behind it, and 6 floating glass niche badges/orbs that collapse cleanly to `30x30px` icon squares on mobile).
+  - Kept the main headline static (`"FB, Instagram & YouTube Par Reels Dalkar Paise Kamao"`), along with Mentorship Plan cards (`Starter ₹99` / `Pro ₹499`) and `/results` flow untouched.
+  - Updated `src/utils/liveBuyers.ts` (`initialDelayMs: 12000`) & `src/utils/liveBuyers.test.ts` so the bottom-left buyer toast appears 10–15s after page entry instead of firing at 2s.
 
 ## Completed (Local Working Copy)
 - Created `src/components/WorkOverviewStrip.tsx` (~116 lines) with glowing platform badges (`Instagram`, `Facebook`, `YouTube`), 3-step horizontal work-to-payout explainer, and verified stats bar (`₹42,282+`, `$953.16`, `1.3M+`).
@@ -34,9 +36,17 @@
     - Hero `"See My & My Students' Results"` CTA renders at `44px` height (`results-glow-pulse` + `results-sheen-loop` animations active), `0` console errors, `0` horizontal overflow (`scrollWidth === 390`), and navigates directly to `/results`.
     - Main page (`/`) renders `["pricing","reviews","modules","blueprint","faq"]` (`#proof-vault` absent, `77/77` requests OK, `0` console errors, `0` broken images).
     - `/results` displays all 8 payment/analytics proofs, working `"Viral Analytics (2)"` / `"All Proofs (8)"` tabs, `ProofLightbox` -> `CheckoutModal` handoff, direct `/results` reload, Header `"Reviews"` back to `/#reviews`, legacy `/reviews` fallback onto `/`, and Mobile `390x844` layout (`scrollWidth === 390`, `Back` height `44px`, `Join Mentorship Now` height `46px`, `0` horizontal overflow, `0` console errors).
-  - Live Production (`https://rewardhub-pro.vercel.app/` & `/results`, commit `52e017f`) verified on Desktop (`1440x900`) and Mobile (`390x844`): HTTP `200` on both `/` and direct `/results` load, `0` console errors, `0` failed network requests, animated CTA active (`results-glow-pulse`), `["pricing","reviews","modules","blueprint","faq"]` on `/`, all 8 proofs on `/results`, zero horizontal overflow.
+- Added Milestone 23 starting Hero Stage animation (`src/utils/heroMotion.ts`, `src/components/FluidHeroBackdrop.tsx`, `src/components/HeroWordmarkStage.tsx`, CSS keyframes in `src/index.css`, and integration in `src/components/PricingSection.tsx`) with static `"FB, Instagram & YouTube Par Reels Dalkar Paise Kamao"` headline.
+- Verified (Milestone 23 Localhost):
+  - `npx tsc --noEmit`: 0 errors.
+  - `npx tsx --test src/utils/*.test.ts`: 18 / 18 tests passed.
+  - `npm run build`: clean production bundle in `dist/`.
+  - Real Chromium (Chrome DevTools MCP) on `http://localhost:3001/` across Desktop (`1440x900`) and Mobile (`390x844`):
+    - Desktop: `fluid-hero-canvas` `state="on"` (`fpsCap="30"`, `lines="24"`), static `<h1>` displays `"FB, Instagram & YouTube Par Reels Dalkar Paise Kamao"`, top pill clears eyebrow cleanly, `0` horizontal overflow, `0` console errors.
+    - Mobile (`390x844`): pills collapse cleanly to `30x30px` icon squares, `fluid-hero-canvas` runs `static-mobile` (`lines="16"`, `fpsCap="0"`), `scrollWidth === 390` (`0` overflow), `0` console errors.
 
 ## Pending
+- User preview of the new starting hero animation on `http://localhost:3001/` and approval to `git commit` + deploy live to `https://rewardhub-pro.vercel.app/`.
 - Optional: remove or redirect legacy `gta6-mentorship.vercel.app` alias inside Vercel Dashboard → Settings → Domains.
 
 ## Known Bugs

@@ -47,7 +47,12 @@ test('getNextBuyerIndex cycles circularly without overflowing', () => {
   assert.equal(getNextBuyerIndex(0, 0), 0);
 });
 
-test('popup timing averages 7-8s gap and 10-15s full return cadence', () => {
+test('popup timing waits 10-15s on initial visit and averages 7-8s gap afterwards', () => {
+  assert.ok(
+    LIVE_BUYER_TIMING.initialDelayMs >= 10000 && LIVE_BUYER_TIMING.initialDelayMs <= 15000,
+    `Expected 10-15s initial delay, got ${LIVE_BUYER_TIMING.initialDelayMs}`
+  );
+
   const gaps = LIVE_BUYER_TIMING.gapScheduleMs.map((_, idx) =>
     getNextPopupDelayMs(idx)
   );

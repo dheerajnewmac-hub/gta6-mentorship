@@ -256,10 +256,294 @@
   animation-play-state: paused;
 }
 
+/* ================================
+ * RewardHub Pro Starting Hero Stage
+ * (Inspired by floating studio typography & contour waves, tuned to Violet/Amber/Emerald theme)
+ * ================================ */
+.rh-hero-stage {
+  --rh-word-size: clamp(32px, 9.5vw, 56px);
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  aspect-ratio: 16 / 7.4;
+  margin-top: 0.9rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .rh-hero-stage {
+    --rh-word-size: clamp(46px, 7.2vw, 76px);
+    aspect-ratio: 3.8;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rh-hero-stage {
+    --rh-word-size: clamp(60px, 6.8vw, 94px);
+    aspect-ratio: 4.35;
+    margin-top: 1.75rem;
+  }
+}
+
+.rh-hero-echoes {
+  position: absolute;
+  inset: -12% -10%;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+}
+
+.rh-hero-echo-row {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  top: 50%;
+  transform: translateY(calc(-50% + var(--row) * var(--rh-word-size) * 0.94));
+  opacity: 0.2;
+}
+
+.rh-hero-echo-row.is-outer {
+  opacity: 0.09;
+}
+
+.rh-hero-echo-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: calc(var(--rh-word-size) * 0.96);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(167, 139, 250, 0.78);
+  animation: rh-echo-marquee 84s linear infinite;
+  will-change: transform;
+}
+
+.rh-hero-echo-row.is-rev .rh-hero-echo-track {
+  animation-name: rh-echo-marquee-rev;
+  animation-duration: 98s;
+  -webkit-text-stroke-color: rgba(251, 191, 36, 0.65);
+}
+
+@keyframes rh-echo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes rh-echo-marquee-rev {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rh-hero-word {
+  position: relative;
+  z-index: 20;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--rh-word-size);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 32px rgba(139, 92, 246, 0.34));
+}
+
+.rh-hero-letter-drop {
+  display: inline-block;
+  animation: rh-letter-drop 0.82s cubic-bezier(0.2, 1.25, 0.3, 1) both;
+  animation-delay: calc(0.06s + var(--i) * 52ms);
+  will-change: transform, opacity;
+}
+
+.rh-hero-letter {
+  display: inline-block;
+  background-image: linear-gradient(
+    95deg,
+    #ddd6fe 0%,
+    #a78bfa 32%,
+    #f472b6 54%,
+    #fbbf24 78%,
+    #f59e0b 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@media (hover: hover) {
+  .rh-hero-letter:hover {
+    transform: translateY(-0.1em) rotate(-5deg) scale(1.06);
+  }
+}
+
+@keyframes rh-letter-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-42px) scale(1.22) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+/* Floating Orbiting Niche Badges */
+.rh-hero-orb {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.rh-hero-orb-in {
+  animation: rh-orb-pop 0.68s cubic-bezier(0.2, 1.55, 0.4, 1) both;
+  animation-delay: calc(0.48s + var(--i) * 80ms);
+}
+
+.rh-hero-orb-float {
+  animation: rh-orb-float 5.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.82s);
+}
+
+.rh-hero-orb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f4f4f5;
+  background: rgba(11, 8, 22, 0.78);
+  border: 1px solid rgba(var(--orb-rgb), 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(var(--orb-rgb), 0.26);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.rh-hero-orb-badge.is-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 11px;
+}
+
+@media (hover: hover) {
+  .rh-hero-orb:hover .rh-hero-orb-badge {
+    transform: translateY(-3px) scale(1.06);
+    border-color: rgba(var(--orb-rgb), 0.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 14px 32px rgba(var(--orb-rgb), 0.38);
+  }
+}
+
+.rh-hero-orb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--orb-color);
+  animation: rh-orb-pulse 2.2s ease-out infinite;
+}
+
+@keyframes rh-orb-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rh-orb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes rh-orb-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--orb-rgb), 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(var(--orb-rgb), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--orb-rgb), 0);
+  }
+}
+
+/* Responsive Mobile Collapse: Pills shrink to clean icon squares around Wordmark */
+@media (max-width: 767px) {
+  .rh-hero-orb-label,
+  .rh-hero-orb-dot {
+    display: none;
+  }
+
+  .rh-hero-orb-badge {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 10px;
+  }
+
+  .rh-hero-orb[data-orb-id="free-software"] {
+    left: 11% !important;
+    top: 57% !important;
+  }
+
+  .rh-hero-orb[data-orb-id="direct-campaigns"] {
+    top: 9% !important;
+  }
+
+  .rh-hero-orb[data-orb-id="reels-shorts"],
+  .rh-hero-orb[data-orb-id="instant-payouts"] {
+    top: 84% !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .results-cta-animated,
-  .results-cta-animated::after {
+  .results-cta-animated::after,
+  .rh-hero-echo-track,
+  .rh-hero-letter-drop,
+  .rh-hero-orb-in,
+  .rh-hero-orb-float,
+  .rh-hero-orb-dot {
     animation: none;
   }
 
