@@ -1,9 +1,8 @@
 # Project Progress
 
-## Status: Milestone 23 Verified Locally on `http://localhost:3001/` — Studio Hero Opening Animation Added (Awaiting User Preview Before Deploy)
+## Status: Milestone 23 Live & Verified on `https://rewardhub-pro.vercel.app/` — Studio Hero Opening Animation + 12s Buyer Popup Delay
 - **Date**: 2026-12-03
-- **Local Preview URL**: [http://localhost:3001](http://localhost:3001)
-- **Live Production URL (Prior Milestone 22 Still Live)**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app) (`&` [https://rewardhub-pro.vercel.app/results](https://rewardhub-pro.vercel.app/results))
+- **Official Live Production URL**: [https://rewardhub-pro.vercel.app](https://rewardhub-pro.vercel.app) (`&` [https://rewardhub-pro.vercel.app/results](https://rewardhub-pro.vercel.app/results))
 - **Vercel Project Name / ID**: `rewardhub-pro` (`prj_gBWQyI9FVqh0uqfnZSpbigFiC5tz`)
 - **Legacy Alias Still Attached**: `gta6-mentorship.vercel.app` *(optional to redirect/remove from Vercel Dashboard → Settings → Domains)*
 - **GitHub Repository**: [https://github.com/dheerajnewmac-hub/gta6-mentorship](https://github.com/dheerajnewmac-hub/gta6-mentorship)
@@ -44,9 +43,13 @@
   - Real Chromium (Chrome DevTools MCP) on `http://localhost:3001/` across Desktop (`1440x900`) and Mobile (`390x844`):
     - Desktop: `fluid-hero-canvas` `state="on"` (`fpsCap="30"`, `lines="24"`), static `<h1>` displays `"FB, Instagram & YouTube Par Reels Dalkar Paise Kamao"`, top pill clears eyebrow cleanly, `0` horizontal overflow, `0` console errors.
     - Mobile (`390x844`): pills collapse cleanly to `30x30px` icon squares, `fluid-hero-canvas` runs `static-mobile` (`lines="16"`, `fpsCap="0"`), `scrollWidth === 390` (`0` overflow), `0` console errors.
+  - Live Production (`https://rewardhub-pro.vercel.app/` & `/results`, commit `285ecbc`) verified on Desktop (`1440x900`) and Mobile (`390x844`):
+    - HTTP `200` on both `/` and direct `/results` load, `0` console errors, `0` failed network requests.
+    - `[data-testid="live-buyer-toast"]` stays hidden at `t=0`, `t=2.5s`, and `t=6.5s`, first appearing at `10,765ms` (~10.8s after load).
+    - Desktop: `hero-wordmark-stage`, 6 `.rh-hero-orb` badges, `fluid-hero-canvas` (`on`, `24` lines, `30` fps cap), static `"FB, Instagram & YouTube Par Reels Dalkar Paise Kamao"` headline, and all `8` proofs on `/results`.
+    - Mobile (`390x844`): zero horizontal overflow (`375px` within `390px` viewport), `static-mobile` (`16` lines), `6` compact icon squares, all `8` proof cards/images cleanly rendered.
 
 ## Pending
-- User preview of the new starting hero animation on `http://localhost:3001/` and approval to `git commit` + deploy live to `https://rewardhub-pro.vercel.app/`.
 - Optional: remove or redirect legacy `gta6-mentorship.vercel.app` alias inside Vercel Dashboard → Settings → Domains.
 
 ## Known Bugs
